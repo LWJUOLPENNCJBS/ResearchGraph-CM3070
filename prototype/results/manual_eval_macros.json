@@ -1,0 +1,19 @@
+{
+  "labelled_rows": 1500,
+  "expected_rows": 1500,
+  "coverage": 1.0,
+  "macro_p5": {
+    "A": 0.68,
+    "B": 0.808,
+    "C": 0.808
+  },
+  "macro_p10": {
+    "A": 0.57,
+    "B": 0.648,
+    "C": 0.648
+  },
+  "complete": true,
+  "note": "Primary success: macro_p5.B > macro_p5.A on fully labelled sheet. Single-annotator threat applies.",
+  "delta_B_vs_A_p5": 0.128,
+  "primary_success_met": true
+}

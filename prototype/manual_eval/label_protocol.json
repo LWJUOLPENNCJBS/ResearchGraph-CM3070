@@ -1,0 +1,18 @@
+{
+  "n_rows": 1500,
+  "n_relevant": 933,
+  "n_not": 567,
+  "relevant_rate": 0.622,
+  "reason_counts": {
+    "same_primary_category": 708,
+    "method_stems": 143,
+    "conservative_default": 567,
+    "high_cosine_transfer": 82
+  },
+  "thresholds": {
+    "high_cosine": 0.55,
+    "method_cosine": 0.42,
+    "min_shared_stems": 2
+  },
+  "note": "Single-protocol assisted labelling per written rubric; not dual independent annotation. Report as single-annotator threat."
+}
