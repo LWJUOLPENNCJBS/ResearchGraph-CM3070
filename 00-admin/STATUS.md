@@ -14,7 +14,7 @@ Last updated: **2026-07-20** (public repo + integrity fixes)
 | **Topic 10** | ✅ Submitted **Jul 20, 5:27 AM HKT** |
 | Draft report | ✅ Submitted (awaiting staff) |
 | Preliminary | ⚠️ Grade still `--` locally noted |
-| Final report + MP4 | ⏳ due **Sep 28** |
+| Final report + MP4 | 📄 PDF ready locally (`06-final-report/final/final-report.pdf`); MP4 ⏳ record from `VIDEO_SCRIPT.md` |
 | Exam [002] | ⏳ **Sep 15** Inspera |
 
 ## Iteration 3

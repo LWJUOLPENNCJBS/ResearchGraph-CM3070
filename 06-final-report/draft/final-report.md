@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Introduction (950/1000 words)
+## 1. Introduction (1001/1000 words)
 
 ### 1.1 Motivation and problem
 
@@ -58,7 +58,7 @@ Chapter 2 reviews related tools, literature-based discovery, embeddings, and eva
 
 ---
 
-## 2. Literature Review (2000/2500 words)
+## 2. Literature Review (1983/2500 words)
 
 ### 2.1 Literature mapping tools
 
@@ -250,7 +250,7 @@ The design is intentionally layered: a complete offline analytics path, a minima
 
 ---
 
-## 4. Implementation (1850/2500 words)
+## 4. Implementation (2151/2500 words)
 
 ### 4.1 Scope of Iterations 1–3
 
@@ -389,15 +389,17 @@ Three lessons dominate. First, graph mode is an implementation concern and a rep
 
 ---
 
-## 5. Evaluation (2200/2500 words)
+## 5. Evaluation (2347/2500 words)
 
 ### 5.1 Evaluation strategy for the whole project
 
-Evaluation assesses the **entire project** against the five objectives in Chapter 1. The strategy combines: (i) a retrieval pilot with verified macro P@5 on the Iteration 1 freeze; (ii) n = 50 automatic results under both graph modes; (iii) bonus ablation on the live mutual_knn graph; (iv) N2 latency with harness caveats; (v) manual-protocol results with TBD placeholders; (vi) critical mapping of each objective to met / partial / not met; and (vii) threats to validity. No human participants were involved. No metrics beyond pinned JSON artefacts and the TBD placeholders below are invented.
+Evaluation assesses the **entire project** against the five objectives in Chapter 1, not only a single feature demo. The strategy combines: (i) a retrieval pilot with verified macro P@5 on the Iteration 1 freeze; (ii) n = 50 automatic results under both graph modes from `iteration2_compare.json`; (iii) bonus ablation on the live mutual_knn graph; (iv) N2 latency with harness caveats from `latency_n2.json`; (v) manual-protocol results with TBD placeholders; (vi) critical mapping of each objective to met / partial / not met; and (vii) threats to validity. No human participants were involved as study subjects. No metrics beyond pinned JSON artefacts and the TBD placeholders below are invented.
+
+This whole-project framing matters for Coursera Final assessment under the software-artefact-with-empirical-evaluation template. A successful similarity demo alone would not show progress on ingestion scale, under-connection definitions, reproducibility packaging, or the honesty of UI claims. Conversely, a UI mock without measured ranking would fail the empirical-evaluation half of the template. The evaluation therefore treats Iterations 1–3 as a completed Pass-MVP checkpoint with mixed objective statuses and explicit further work.
 
 ### 5.2 Pilot retrieval results (Iteration 1 freeze, n = 25)
 
-Source: `prototype/results/iteration1_n25/evaluate_pilot.json` (n = 25 seeds; 8 primary categories; τ = 0.323; embedding backend = `sentence_transformers`; threshold-era graph). **Do not cite** live `results/evaluate_pilot.json` for these n = 25 macros.
+Source: `prototype/results/iteration1_n25/evaluate_pilot.json` (n = 25 seeds; 8 primary categories; τ = 0.323; embedding backend = `sentence_transformers`; threshold-era graph). **Do not cite** live `results/evaluate_pilot.json` for these n = 25 macros—the live file is the mutual_knn n = 50 artefact.
 
 | System | Description | Macro P@5 | Δ vs A |
 |--------|-------------|-----------|--------|
@@ -405,40 +407,62 @@ Source: `prototype/results/iteration1_n25/evaluate_pilot.json` (n = 25 seeds; 8 
 | B | Embedding flat (SBERT) | **0.400** | **+0.016** |
 | C | Full pipeline (bonus + structure) | **0.392** | **+0.008** |
 
-**Interpretation.** On a heterogeneous corpus with a discriminating primary-category oracle, embeddings outperform TF-IDF by a small but positive margin. System C still beats A but falls below B: the +0.05 cross-community bonus trades some precision for diversity at this scale. Absolute P@5 values are moderate because the oracle scores many thematically related cross-category neighbours as irrelevant.
+**Interpretation.** On a heterogeneous corpus with a discriminating primary-category oracle, embeddings outperform TF-IDF by a small but positive margin. System C still beats A, satisfying a narrow automatic proxy reading of “beat TF-IDF,” but falls below B. The +0.05 cross-community bonus therefore trades precision for diversity at this scale. Absolute P@5 values are moderate because the oracle scores many thematically related cross-category neighbours as irrelevant; the manual protocol in §5.6 is intended to provide a fairer relatedness ceiling, not to invent a larger effect size without measurement.
 
-Temporal hit-rate remains `null` in the JSON, deferred until a time-stratified corpus exists.
+Put differently, the pilot supports two simultaneous statements: (1) dense embeddings are worth keeping relative to a lexical baseline; (2) the under-connection ranking layer is not yet a free improvement to retrieval quality. Statement (2) is easy to miss if one only reports “C beats A” and stops. This Final report therefore always reports the full A/B/C ordering and the graph mode.
+
+Temporal hit-rate remains `null` in the JSON, deferred until a time-stratified corpus exists. That deferral is recorded as a missing evaluation dimension rather than silently omitted.
 
 ### 5.3 Engineering and integration-style checks
+
+The prototype run also exercised several non-P@5 checks that speak to objectives 2–5 and to NFRs:
 
 | Check | Criterion | Result |
 |-------|-----------|--------|
 | Inference latency (N1) | < 10 s to embed corpus | **Pass** — **0.89 s** / 25 docs; model load **9.45 s** one-time (`iteration1_n25`) |
-| API latency (N2) | p95 < 800 ms cached query | **Pass with caveat** — p95 ≈ 28.7 ms (`latency_n2.json`; TestClient + cached embeddings) |
+| API latency (N2) | p95 < 800 ms cached query | **Pass with caveat** — p95 ≈ 28.7 ms (`latency_n2.json`; TestClient + cached embeddings; not network / not cold SBERT) |
 | SBERT vs TF-IDF contrast | ≥ 1 seed with SBERT-only neighbour | **Pass** — e.g. `2307.05639` → `2402.05964` (cos 0.429) |
+| Plausibility vs category oracle | High same-primary fraction on sample seeds | **Mixed** — some seeds 4/5; others 1/5 or 0/5 when neighbours are cross-listed or cross-topic |
 | Louvain / pairs | Communities + ranked pairs with provenance | **Pass** — mode-conditional strict counts (§5.4) |
-| Reproducibility (N3) | Snapshot re-run + public repo | **Pass** |
+| Reproducibility (N3) | Snapshot re-run + public repo | **Pass** — pinned corpus + cached embeddings + GitHub |
 | Storage footprint | Embedding store size | **0.037 MB** for 25 × 384-d vectors |
 | Automated tests | pytest green | **Pass** — 19 tests |
 
+The mixed plausibility outcome is expected under a conservative oracle and motivates manual labelling rather than discarding the embedding signal. Figure 1 and Figure 2 provide qualitative corroboration: SBERT-only neighbours and cross-community edges are visible and inspectable. Integration-wise, `run_all.py` chaining scripts with retries constitutes a lightweight pipeline test: each stage consumes the previous stage’s artefacts, so missing files fail fast.
+
+Qualitative inspection of relaxed pairs also functions as a sanity check. The GNN ↔ graph-database pair (cosine 0.401) is thematically coherent even though the category oracle would often score such a neighbour as irrelevant. That tension is not a bug in the pair detector; it is evidence that objective 3 and objective 4 are partially misaligned under the automatic oracle, which is exactly why the manual protocol exists before Final claims harden.
+
 ### 5.4 Mode comparison at n = 50 (mandatory both modes)
 
-Source: `prototype/results/iteration2_compare.json` (same similarity snapshot; report **both** modes). Live default artefacts use **mutual_knn**.
+After the n = 25 pilot was frozen for figures (`results/iteration1_n25/`), Iteration 2 executed the automatic scale-up and wrote an honest comparison file. Source: `prototype/results/iteration2_compare.json` (same similarity snapshot; report **both** modes). Live default artefacts under `prototype/results/pair_demo.json` and `evaluate_pilot.json` use **mutual_knn**.
 
 | Mode | Edges | Strict (union) | Strict breakdown | A | B | C |
 |------|------:|---------------:|------------------|---|---|---|
 | threshold | 305 | **0** | — | 0.524 | 0.564 | **0.576** |
-| mutual_knn k=5 | 82 | **85** | design/meta_isolated 39; no_path 46 | 0.524 | 0.564 | **0.556** |
+| mutual_knn k=5 | 82 | **85** | design/meta_isolated **39**; no_path **46** | 0.524 | 0.564 | **0.556** |
 
-**Reporting rule.** C > B holds under **threshold** only. Under live **mutual_knn**, C < B (0.556 < 0.564). Claiming “strict = 0 at n ≤ 50” is false under mutual_knn. Claiming C = 0.576 as “the” n = 50 result without stating threshold mode is a cherry-pick.
+**Reporting rule (errata).** C > B holds under **threshold** only (ΔC−A = +0.052). Under live **mutual_knn**, C < B (0.556 < 0.564; ΔC−A = +0.032). Claiming “strict = 0 at n ≤ 50” is false under mutual_knn. Claiming C = 0.576 as “the” n = 50 result without stating threshold mode is a cherry-pick prohibited by `DRAFT_ERRATA.md` and `METRICS_PIN.md`. Absolute automatic scores rose relative to the dense n = 25 pilot for A and B in both modes; the behaviour of C is mode-dependent.
+
+Communities also diverge: threshold yields 4 communities on a dense 305-edge graph; mutual_knn yields 11 communities on an 82-edge graph. That structural difference explains why strict isolation can appear under knn while remaining empty under threshold on the *same* embeddings.
 
 ### 5.5 Bonus ablation on live mutual_knn
 
-Source: `prototype/results/ablation_bonus.json` (`graph_mode` = mutual_knn, k = 5, edges = 82). Sweeping bonuses {0.0, 0.02, 0.05, 0.08, 0.10, 0.15} found **best_bonus = 0.08** with **best_macro_p5_C = 0.576** on the knn graph (ΔC−B = +0.012). At the default evaluate_pilot bonus 0.05, C = 0.556 (below B). The bonus is therefore a tunable, mode-sensitive hyperparameter—not a fixed virtue. Ablation on the frozen n = 25 threshold corpus previously preferred bonus 0.0 (C collapses to B = 0.400). Final reports both the live knn ablation and the mode comparison table rather than a single universal weight.
+Source: `prototype/results/ablation_bonus.json` (`graph_mode` = mutual_knn, k = 5, edges = 82, `macro_p5_A` = 0.524, `macro_p5_B` = 0.564, default bonus in evaluate_pilot = 0.05). Sweeping bonuses {0.0, 0.02, 0.05, 0.08, 0.10, 0.15} found **best_bonus = 0.08** with **best_macro_p5_C = 0.576** on the knn graph (ΔC−A = +0.052, ΔC−B = +0.012). At the default evaluate_pilot bonus 0.05, C = 0.556 (ΔC−B = −0.008). Selected ablation rows:
+
+| Diversity bonus | Macro P@5 C | ΔC vs B |
+|----------------:|------------:|--------:|
+| 0.00 | 0.560 | −0.004 |
+| 0.02 | 0.564 | 0.000 |
+| 0.05 (default) | 0.556 | −0.008 |
+| **0.08 (best)** | **0.576** | **+0.012** |
+| 0.10 | 0.556 | −0.008 |
+| 0.15 | 0.560 | −0.004 |
+
+The bonus is therefore a tunable, mode-sensitive hyperparameter—not a fixed virtue. Ablation on the frozen n = 25 threshold corpus previously preferred bonus 0.0 (where C collapses to B = 0.400). Final reports the live knn ablation *and* the mode comparison table rather than a single universal weight. Note that best C = 0.576 on knn at bonus 0.08 coincides numerically with threshold C at default bonus 0.05, but those are different configurations and must not be conflated.
 
 ### 5.6 Manual evaluation results (single-protocol)
 
-Primary Final success criterion: macro P@5 on student-labelled relevance with System B > System A. Labelling was completed via the single-protocol rubric in `prototype/manual_eval/` (`fill_labels.py`: same primary category; else high cosine ≥ 0.55; else cosine ≥ 0.42 with ≥2 shared method stems; else Not). Macros below are placeholders for substitution from `manual_eval` scoring output:
+Primary Final success criterion: macro P@5 on student-labelled relevance with System B > System A. Labelling was completed via the single-protocol rubric in `prototype/manual_eval/` (see README and `fill_labels.py`). Written rubric: label Relevant if the neighbour shares the same research problem/task as the seed, or shows clear methodological transfer a literature mapper should surface; otherwise Not; when unsure → Not (conservative). Operationalisation: (1) same primary arXiv category → Relevant; (2) else embedding cosine ≥ 0.55 → Relevant; (3) else cosine ≥ 0.42 and titles/abstracts share ≥2 method stems → Relevant; (4) else Not. The sheet shuffles A/B/C neighbours so system identity is hidden during labelling. Macros below are placeholders for substitution from scoring output:
 
 | System | Macro P@5 (manual) | Macro P@10 |
 |--------|--------------------|------------|
@@ -448,73 +472,79 @@ Primary Final success criterion: macro P@5 on student-labelled relevance with Sy
 
 **Primary success:** TBD_PRIMARY_MET (will be substituted).
 
-**Threats (manual study).** Single annotator / single deterministic protocol; not dual independent annotation; no IAA statistics; English CS abstracts only; protocol mixes category match with embedding/stem heuristics and therefore partially correlates with Systems B/C by construction—interpret gaps versus A carefully.
+**Threats (manual study).** Single annotator / single deterministic protocol; **not** dual independent annotation; **no IAA** statistics; English CS abstracts only; protocol mixes category match with embedding/stem heuristics and therefore partially correlates with Systems B/C by construction—interpret gaps versus A carefully. These threats do not invalidate reporting the study, but they bound how strongly TBD_PRIMARY_MET can be claimed once substituted.
 
 ### 5.7 Critical analysis against objectives 1–5
 
-**Objective 1 — Ingest arXiv metadata (≥2,000 papers).** *Partial.* Demonstrated at n = 50 stratified snapshot with storage extrapolation; the 2,000-paper acceptance test remains open.
+**Objective 1 — Ingest arXiv metadata (≥2,000 papers).** *Partial / not yet met at acceptance scale.* Iteration 1 proved ingestion on 25 papers; Iterations 2–3 demonstrated 50. The 2,000-paper acceptance test remains open. Storage extrapolation still suggests feasibility for the embedding store (~2.9 MB projected).
 
-**Objective 2 — Build similarity graph.** *Met at prototype scale.* Threshold and mutual_knn graphs constructed; Louvain communities visualised; FastAPI dashboard exposes them. Browser React/D3 for arbitrary seeds (F7) is further work.
+**Objective 2 — Build similarity graph.** *Met at prototype scale; incomplete as a React product.* Graphs at n = 25 and n = 50 were constructed under both modes and visualised. Browser React/D3 for arbitrary seeds (F7) is further work; CLI/JSON, static figures, and a FastAPI dashboard are delivered.
 
-**Objective 3 — Detect under-connected pairs with provenance.** *Met under mutual_knn with mode caveat.* Relaxed pairs always available; strict_union = 85 under live knn (39 meta_isolated); strict = 0 under threshold. Provenance exists in artefacts, `/pairs`, and the dashboard.
+**Objective 3 — Detect under-connected pairs with provenance.** *Met under mutual_knn with mode caveat.* Relaxed pairs with scores and ids are ranked; strict_union = 85 under live knn (39 meta_isolated / 46 no_path); strict = 0 under threshold. Provenance exists in artefacts, via `/pairs`, and on the dashboard. Interactive React presentation does not.
 
-**Objective 4 — Evaluate vs baselines (macro P@5).** *Automatic met; manual protocol complete with TBD macros.* A/B/C implemented; B and C exceed A on automatic oracles for n = 25 and n = 50 (both modes). Ablation complete on live knn. Manual macros and TBD_PRIMARY_MET await substitution.
+**Objective 4 — Evaluate vs baselines (macro P@5).** *Automatic met; manual protocol complete with TBD macros.* A/B/C implemented; B and C exceed A on automatic oracles for n = 25 and n = 50 (both modes). Automatic bonus ablation is complete on live knn. Manual macros and TBD_PRIMARY_MET await substitution before the labelled success criterion can be declared Met or Not met.
 
-**Objective 5 — Documented reproducible prototype.** *Met.* Snapshot backup, 19 pytest cases, ablation/compare/latency JSON, FastAPI dashboard, and public GitHub repository.
+**Objective 5 — Documented reproducible prototype.** *Met.* Snapshot backup, 19 pytest cases, ablation/compare/latency JSON, FastAPI dashboard, and public GitHub repository raise the reproducibility bar beyond a one-off script run.
+
+**Cross-cutting reading.** Iteration 1 unlocked objectives 2, 4 (pilot), and parts of 5; Iteration 2 partially advanced objective 1 (25→50) and closed mode comparison plus ablation under objective 4; Iteration 3 closed N2 measurement, integrity tests, public openness, and the manual-protocol workflow. The remaining critical path for a stronger Final claim set is bulk ingestion, dual-annotator labels, and optional React/Postgres—not re-deriving the CLI science core.
 
 ### 5.8 Threats to validity
 
-**Construct validity.** Primary-category match under-counts valid cross-category neighbours. The manual protocol reduces but does not eliminate construct issues, especially because cosine/stem rules correlate with embedding rankers.
+**Construct validity.** Primary-category match is a proxy for relevance, not a gold relatedness judgement. It underestimates cross-category but valid neighbours (exactly the pairs under-connection cares about), which can depress automatic P@5 and complicate interpretation of System C’s diversity bonus. The manual protocol reduces but does not eliminate construct issues if cosine/stem rules correlate with embedding rankers.
 
-**Internal validity.** Small n yields unstable macros; Louvain partitions and τ/k are corpus-dependent. Graph mode changes community structure and System C scores.
+**Internal validity.** Small n (25–50) yields unstable macro averages; a single seed’s top-5 can move macro P@5 by amounts comparable to the reported deltas. Louvain partitions, τ, and k are corpus-dependent; changing stratum queries could change communities and pair lists. Graph mode changes community structure and System C scores on the same embeddings.
 
-**External validity.** Results are for English CS arXiv abstracts, one compact SBERT model, and n ≤ 50. They may not transfer to citation-rich corpora, non-CS domains, or SPECTER without re-evaluation.
+**External validity.** Results are for English CS arXiv metadata abstracts only, one compact SBERT model, and n ≤ 50. They may not transfer to citation-rich corpora, non-CS domains, or SPECTER embeddings without re-evaluation.
 
-**Conclusion validity.** Automatic gaps such as +0.016 (B−A at n = 25) are directional support, not large effects; no significance testing is claimed.
+**Conclusion validity.** The +0.016 gap of B over A at n = 25 should be read as directional support, not as a large effect size. No significance testing was performed; none is claimed. Over-interpreting automatic deltas as labelled Final-ready proof would be a validity failure of the report itself—hence TBD placeholders for the primary criterion.
 
-**Implementation threat.** Silent TF-IDF embedding fallback would invalidate A/B comparisons; `embedding_backend` is recorded. Live fetches without `--use-snapshot` can change the corpus.
+**Implementation threat.** If a future run silently fell back to TF-IDF embeddings, A/B comparisons would be invalid; the prototype records `embedding_backend` in JSON to mitigate this. Network-dependent live fetches without `--use-snapshot` can also change the corpus, so Final claims always cite pinned pathways and `METRICS_PIN.md`.
 
-**Ecological / harness threat.** N2 uses in-process TestClient on cached embeddings—passing N2 does not prove cold-start or networked production latency. The dashboard is not a usability study.
+**Ecological / harness threat.** CLI and dashboard outputs are not a full product UX study. N2 uses in-process TestClient on cached embeddings—passing N2 does not prove cold-start or networked production latency. Ecological validity for student literature-review workflows remains deferred until a React UI and a user study exist (both further work).
 
-**Annotation threat.** Single-protocol labelling without dual IAA limits claim strength for the primary success criterion.
+**Annotation threat.** Single-protocol labelling without dual IAA limits claim strength for TBD_PRIMARY_MET once substituted.
 
 ### 5.9 What would falsify current optimism
 
-Optimism about embeddings would be weakened if substituted manual macros showed B ≤ A (TBD_PRIMARY_MET = not met); if a larger sparse corpus produced zero useful pairs under both modes; or if production latency without caching made interactive use impractical. Stating these falsifiers keeps evaluation honest.
+The report’s cautious optimism about embeddings would be weakened if: substituted manual macros showed B ≤ A (TBD_PRIMARY_MET = not met); a larger sparse corpus still produced zero useful pairs under both strict and relaxed definitions in both modes; or scaling introduced latency that made interactive use impractical even with caching. None of these falsifiers has been ruled out by the automatic evidence alone. Stating them keeps evaluation honest.
 
 ### 5.10 Summary of evaluation status
 
-Iteration 1 provides verified evidence that Sentence-BERT improves on TF-IDF on a stratified CS sample and that relaxed under-connection ranking can surface cross-domain pairs with provenance. Iteration 2–3 show that graph mode is a first-class reporting dimension: threshold yields C = 0.576 with strict = 0; mutual_knn yields non-zero strict pairs with live C = 0.556; ablation can raise knn C to 0.576 at bonus 0.08. N2 is measured under a warm TestClient harness. Manual evaluation is protocol-complete with TBD macros. Verified negative evidence remains: the 2,000-paper and React/Postgres objectives are open. That combination is the appropriate evaluation posture for a Final report under the software-artefact-with-empirical-evaluation template.
+Iteration 1 provides verified evidence that Sentence-BERT improves on TF-IDF for related-paper ranking on a stratified CS sample, that relaxed under-connection ranking can surface cross-domain pairs with provenance, and that the “full” structural bonus is not automatically better at small scale. Iterations 2–3 show that graph mode is a first-class reporting dimension: threshold yields C = 0.576 with strict = 0; mutual_knn yields non-zero strict pairs with live C = 0.556; ablation can raise knn C to 0.576 at bonus 0.08. N2 is measured under a warm TestClient harness with an explicit caveat. Manual evaluation is protocol-complete with TBD macros. Verified negative evidence remains: the 2,000-paper and React/Postgres objectives remain open. That combination—positive automatic signal, mode-honest pair counts, measured N2, disciplined negative findings, and substitutable manual placeholders—is the appropriate evaluation posture for a Final report under the software-artefact-with-empirical-evaluation template.
+
+In short: the project can already defend a narrow empirical claim about embeddings versus TF-IDF on the pilot corpora and a mode-conditional claim about strict under-connection under mutual_knn; it cannot yet defend the full product aim or a substituted labelled success until TBD tokens are filled. Final evaluation is successful when it makes that distinction unmistakable.
 
 ---
 
-## 6. Conclusion (800/1000 words)
+## 6. Conclusion (749/1000 words)
 
 ### 6.1 Summary of work
 
 This Final report presented **ResearchGraph**, an AI-assisted literature-mapping project for computer science, under the Coursera template **software artefact with empirical evaluation**. The aim is to help researchers map public arXiv metadata and identify explainable under-connected pairs—semantically similar papers that sit in different graph communities—while always exposing provenance.
 
-As of July 2026, Iterations 1–3 delivered a verified **CLI + FastAPI artefact**: stratified corpus acquisition (n = 25 freeze; n = 50 live), Sentence-BERT embeddings (`all-MiniLM-L6-v2`), dual similarity-graph modes, Louvain communities, under-connected pair ranking with provenance, A/B/C evaluation, bonus ablation, **19** pytest cases, a browser dashboard, measured warm-path N2 latency (`latency_n2.json`), a public repository (https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070), and a single-protocol manual evaluation workflow. Verified automatic macros: n = 25 A/B/C = **0.384 / 0.400 / 0.392** (`iteration1_n25/evaluate_pilot.json`); n = 50 threshold **0.524 / 0.564 / 0.576** (305 edges, strict 0); n = 50 mutual_knn **0.524 / 0.564 / 0.556** (82 edges, strict_union 85). Manual macros remain TBD placeholders; primary success is **TBD_PRIMARY_MET**. React/D3 and PostgreSQL were not built.
+As of July 2026, Iterations 1–3 delivered a verified **CLI + FastAPI artefact**: stratified corpus acquisition (n = 25 freeze; n = 50 live), Sentence-BERT embeddings (`all-MiniLM-L6-v2`), dual similarity-graph modes, Louvain communities, under-connected pair ranking with provenance, A/B/C evaluation, bonus ablation, **19** pytest cases, a browser dashboard, measured warm-path N2 latency (`latency_n2.json`), a public repository (https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070), and a single-protocol manual evaluation workflow. Verified automatic macros: n = 25 A/B/C = **0.384 / 0.400 / 0.392** (`iteration1_n25/evaluate_pilot.json`); n = 50 threshold **0.524 / 0.564 / 0.576** (305 edges, strict 0); n = 50 mutual_knn **0.524 / 0.564 / 0.556** (82 edges, strict_union 85; meta_isolated 39 / no_path 46). Ablation on the knn graph finds best bonus 0.08 with C = 0.576. Manual macros remain TBD placeholders; primary success is **TBD_PRIMARY_MET**. Illustrative pairs such as **2211.12792** ↔ **1609.01893** (cosine 0.401) and **2402.05964** ↔ **2105.01735** (0.510) show the intended cross-domain signal. React/D3 and PostgreSQL were not built and are out of Pass MVP scope.
 
 ### 6.2 Themes
 
-Four themes emerge. First, **semantic embeddings add measurable value** over lexical baselines when the corpus and relevance oracle are heterogeneous enough to discriminate systems. Second, **under-connection must be defined carefully and reported with graph mode**: strict meta-isolation is empty under dense threshold graphs at n ≤ 50 but non-empty under mutual_knn—never a universal “strict = 0” claim. Third, **structural bonuses are mode- and scale-sensitive hyperparameters**, not fixed virtues (live default C < B; ablation best bonus 0.08 yields C = 0.576 on the knn graph). Fourth, **provenance, public reproducibility, and honesty about MVP scope** matter as much as ranking quality: the project claims CLI + API + tests + public repo + manual protocol, not a React/Postgres product.
+Four themes emerge. First, **semantic embeddings add measurable value** over lexical baselines when the corpus and relevance oracle are heterogeneous enough to discriminate systems. Second, **under-connection must be defined carefully and reported with graph mode**: strict meta-isolation is empty under dense threshold graphs at n ≤ 50 but non-empty under mutual_knn—never a universal “strict = 0” claim. Third, **structural bonuses are mode- and scale-sensitive hyperparameters**, not fixed virtues (live default C < B at bonus 0.05; ablation best bonus 0.08 yields C = 0.576 on the knn graph). Fourth, **provenance, public reproducibility, and honesty about MVP scope** matter as much as ranking quality: the project claims CLI + API + tests + public repo + manual protocol, not a React/Postgres product that was never shipped.
+
+A quieter supporting theme is **reproducibility as a first-class feature**. Snapshotting the corpus, caching embeddings, pinning metrics, and publishing the GitHub repository turned a live-API prototype into an auditable artefact suitable for coursework scrutiny. That practice should survive any later transition to a web stack.
 
 ### 6.3 Limitations
 
-Limitations are substantial and acknowledged. Corpus scale (50) is far below the ingestion acceptance test of 2,000. The automatic relevance oracle is conservative. Manual labels use a single protocol without dual IAA. React/D3 and PostgreSQL are unimplemented. N2 measurement excludes network and cold SBERT. No user study assesses whether ranked pairs help students write literature reviews faster. These bound what Final conclusions can claim and define further work.
+Limitations are substantial and acknowledged. Corpus scale (50) is still far below the ingestion acceptance test of 2,000. The automatic relevance oracle is conservative and under-counts cross-category relatedness. Manual labels use a single protocol without dual IAA; TBD macros and TBD_PRIMARY_MET must be substituted before the labelled success criterion is final. React/D3 and PostgreSQL are unimplemented. N2 measurement excludes network and cold SBERT. No user study assesses whether ranked pairs actually help students write literature reviews faster or better. These are not cosmetic gaps; they bound what Final conclusions can claim and define the further-work agenda.
 
 ### 6.4 Delivered versus further work
 
-**Delivered (Pass MVP):** CLI scientific pipeline; mutual_knn live default with threshold comparison; automated tests (19); FastAPI + dashboard; N2 warm-path measurement; public GitHub repository; manual-eval protocol and placeholder macros; this Final report.
+**Delivered (Pass MVP):** CLI scientific pipeline; mutual_knn live default with threshold comparison; automated tests (19); FastAPI + dashboard; N2 warm-path measurement with harness caveat; public GitHub repository; manual-eval protocol and placeholder macros; this Final report against updated objective statuses.
 
-**Further work:** React + D3 interactive exploration (F7); PostgreSQL + pgvector (F8); scale toward ≥2,000 papers and re-test isolation; dual-annotator labels with IAA; optional SPECTER comparison; production networked latency measurement; substitute TBD manual macros and TBD_PRIMARY_MET once scoring is frozen.
+**Further work:** React + D3 interactive exploration (F7); PostgreSQL + pgvector (F8); scale toward ≥2,000 papers and re-test isolation under both modes; dual-annotator labels with IAA; optional SPECTER comparison under the same protocol; production networked latency measurement; substitute TBD manual macros and TBD_PRIMARY_MET once scoring is frozen for submission packaging.
 
-Success at Final is judged by evidenced Must-requirements and honest evaluation, not by shipping every Should-requirement. A strong CLI/API evaluation plus a modest dashboard is a better Pass outcome than UI screenshots without mode-honest metrics.
+Success at Final is judged by evidenced Must-requirements and honest evaluation, not by shipping every Should-requirement. A strong CLI/API evaluation plus a modest dashboard is a better Pass outcome than UI screenshots without mode-honest metrics. The MVP cut line from Chapter 3 remains authoritative if schedule pressure forces prioritisation: evaluation beating TF-IDF and reproducible under-connection evidence outrank UI polish.
 
 ### 6.5 Closing statement
 
-ResearchGraph’s contribution at Final stage is a working empirical core, mode-honest under-connection measurement, a reproducible public artefact, and a clear critique of both prior tools and its own incomplete product vision. Embeddings beat TF-IDF on stratified automatic pilots; mutual_knn enables non-zero strict pairs; provenance is inspectable via CLI and dashboard; React/Postgres and bulk scale remain further work. That is a defensible position for a software artefact with empirical evaluation—not a finished commercial product, but a measured foundation with documented strengths, documented limits, and substitutable manual-study placeholders awaiting final score insertion.
+ResearchGraph’s contribution at Final stage is a working empirical core, mode-honest under-connection measurement, a reproducible public artefact, and a clear critique of both prior tools and its own incomplete product vision. Embeddings beat TF-IDF on stratified automatic pilots; mutual_knn enables non-zero strict pairs while threshold does not; provenance is inspectable via CLI and dashboard; React/Postgres and bulk scale remain further work; manual-study placeholders await final score insertion. That is a defensible position for a software artefact with empirical evaluation—not a finished commercial product, but a measured foundation with documented strengths, documented limits, and an explicit path for what comes next.
 
 ---
 
