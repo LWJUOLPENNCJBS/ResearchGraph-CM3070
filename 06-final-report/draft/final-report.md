@@ -3,7 +3,7 @@
 > Build toward ≤10 500 words PDF. Numbers below are pinned to `prototype/METRICS_PIN.md`.
 > Incorporate `05-draft-report/DRAFT_ERRATA.md` before any staff-facing claim.
 
-**Public repository:** _(fill after `gh repo create`)_  
+**Public repository:** https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070  
 **Template:** Software artefact with empirical evaluation
 
 ---

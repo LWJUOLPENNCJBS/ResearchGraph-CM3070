@@ -26,7 +26,7 @@ Last updated: **2026-07-20** (public repo + integrity fixes)
 
 ## Integrity remediation (2026-07-20)
 
-- Public GitHub repo (see root `README.md`)
+- Public GitHub repo: https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070
 - `prototype/METRICS_PIN.md` + `05-draft-report/DRAFT_ERRATA.md`
 - `run_all.py` default `mutual_knn` + `compare_modes.py`; ablation respects `graph_mode`
 - Strict breakdown: union vs design (`meta_isolated`)

@@ -83,3 +83,17 @@ Admin/checklists look early; Final package and metric honesty are the real block
 ## Teams note
 
 This run used a **3-subagent adversarial team** in parallel (examiner / technical / completeness). Formal Cursor **Agent Teams** (multi-agent room UI) is a product feature the user can open separately if they want a live multi-agent workspace; subagent team already completed the three-round review.
+
+---
+
+## Remediation progress (2026-07-20)
+
+| Finding | Status |
+|---------|--------|
+| Public repo | **Done** — https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070 |
+| Mode cherry-pick / dual truth | **Done** — `compare_modes.py`, `METRICS_PIN.md`, `run_all` default `mutual_knn`, ablation respects mode |
+| Strict definition | **Done** — union vs design counts in `pair_demo` / compare JSON |
+| Draft wrong paths / N2 stale | **Done** — `DRAFT_ERRATA.md` + VERIFICATION + Final draft pins |
+| Manual n=50 | **Scaffold ready** — `prototype/manual_eval/label_sheet.csv` (1500 rows); human labels pending |
+| Final PDF + MP4 | **Not done** (writing + recording remain) |
+| Preliminary `--` | **Still open** (Coursera staff) |

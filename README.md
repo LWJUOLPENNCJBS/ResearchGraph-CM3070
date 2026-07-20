@@ -2,6 +2,7 @@
 
 **Course:** CM3070 Computer Science Final Project (University of London / Coursera)  
 **Artefact:** AI-assisted literature mapping (software + empirical evaluation)  
+**Public repo:** https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070  
 **Status:** Draft submitted; Final due **2026-09-28** (PDF + spoken MP4 + this public repo)
 
 ## Quick start (prototype)
