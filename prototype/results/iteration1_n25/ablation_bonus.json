@@ -1,0 +1,46 @@
+{
+  "seed_count": 25,
+  "tau": 0.323,
+  "macro_p5_A": 0.384,
+  "macro_p5_B": 0.4,
+  "default_bonus_in_evaluate_pilot": 0.05,
+  "ablation": [
+    {
+      "diversity_bonus": 0.0,
+      "macro_p5_C": 0.4,
+      "delta_C_vs_A": 0.016,
+      "delta_C_vs_B": 0.0
+    },
+    {
+      "diversity_bonus": 0.02,
+      "macro_p5_C": 0.392,
+      "delta_C_vs_A": 0.008,
+      "delta_C_vs_B": -0.008
+    },
+    {
+      "diversity_bonus": 0.05,
+      "macro_p5_C": 0.392,
+      "delta_C_vs_A": 0.008,
+      "delta_C_vs_B": -0.008
+    },
+    {
+      "diversity_bonus": 0.08,
+      "macro_p5_C": 0.392,
+      "delta_C_vs_A": 0.008,
+      "delta_C_vs_B": -0.008
+    },
+    {
+      "diversity_bonus": 0.1,
+      "macro_p5_C": 0.376,
+      "delta_C_vs_A": -0.008,
+      "delta_C_vs_B": -0.024
+    },
+    {
+      "diversity_bonus": 0.15,
+      "macro_p5_C": 0.376,
+      "delta_C_vs_A": -0.008,
+      "delta_C_vs_B": -0.024
+    }
+  ],
+  "note": "Iteration 2 ablation: vary System C cross-community bonus. Pick the bonus that maximises C without falling below B if possible."
+}

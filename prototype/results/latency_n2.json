@@ -1,0 +1,16 @@
+{
+  "endpoint": "/similar",
+  "seed": "2307.05639",
+  "paper_count": 50,
+  "runs": 50,
+  "mean_ms": 16.058,
+  "median_ms": 14.44,
+  "p95_ms": 28.665,
+  "max_ms": 35.593,
+  "n2_target_ms": 800,
+  "n2_pass": true,
+  "harness": "fastapi.TestClient (in-process)",
+  "includes_network": false,
+  "includes_sbert_load": false,
+  "note": "Cached-embedding path only (no SBERT reload). In-process TestClient \u2014 not real HTTP/network; not cold-start. N2 pass means warm retrieval matvec p95 < 800 ms under this harness."
+}

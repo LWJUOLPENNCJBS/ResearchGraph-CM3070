@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+    <title>MP4 Demo Script - ResearchGraph Feature Prototype</title>
+  <style>
+@page { size: A4; margin: 22mm 20mm 24mm 20mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #111;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+h1 { font-size: 18pt; margin: 0 0 6pt; page-break-after: avoid; }
+h2 { font-size: 14pt; margin: 18pt 0 8pt; page-break-after: avoid; border-bottom: 0.5pt solid #ccc; padding-bottom: 4pt; }
+h3 { font-size: 12pt; margin: 14pt 0 6pt; page-break-after: avoid; }
+p { margin: 0 0 8pt; text-align: justify; }
+ul, ol { margin: 0 0 8pt 18pt; }
+li { margin-bottom: 4pt; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+th, td { border: 0.5pt solid #444; padding: 4pt 6pt; vertical-align: top; }
+th { background: #f0f0f0; font-weight: bold; }
+pre, code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9pt;
+}
+pre {
+  background: #f7f7f7;
+  border: 0.5pt solid #ddd;
+  padding: 8pt;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+code { background: #f4f4f4; padding: 1pt 3pt; }
+hr { border: none; border-top: 0.5pt solid #bbb; margin: 16pt 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 10pt auto 4pt;
+  page-break-inside: avoid;
+}
+em.caption { display: block; font-size: 9.5pt; font-style: italic; text-align: center; margin: 0 0 12pt; color: #333; }
+.meta { font-size: 10pt; margin-bottom: 4pt; }
+.title-block { margin-bottom: 16pt; }
+.title-block h2 { border: none; font-size: 13pt; color: #333; margin-top: 4pt; }
+</style>
+</head>
+<body>
+<h1>MP4 演示旁白稿 — ResearchGraph Feature Prototype (Q2)</h1>
+<p><strong>目标时长：</strong> 3 分 45 秒 – 4 分 15 秒（Coursera 要求 3–5 分钟）<br />
+<strong>语言：</strong> 英文（面向 tutor marker）<br />
+<strong>录制建议：</strong> 全屏终端 + 偶尔切到 <code>final/review/</code> 里的图或本地打开 PDF 的 Part 4；不要读稿，自然说话即可。</p>
+<hr />
+<h2>录制前准备（30 秒）</h2>
+<pre><code class="language-powershell">cd D:\UOL_finalProject\prototype
+python run_all.py
+</code></pre>
+<p>确保终端里已出现 <code>Pipeline complete.</code> 和 pass_criteria JSON。<br />
+旁边打开：<code>04-preliminary-report/final/preliminary-report.pdf</code> 翻到 Part 4，或打开 <code>final/review/04b_figure1_bars.png</code> 与 <code>05_figure2_tables.png</code>。</p>
+<hr />
+<h2>分镜脚本</h2>
+<h3>[0:00 – 0:35] 开场 — 问题与原型范围</h3>
+<blockquote>
+<p>Hi, I&rsquo;m Weijie Li. This is the feature prototype for <strong>ResearchGraph</strong> — a tool that helps CS researchers map arXiv literature and surface <strong>under-connected pairs</strong>: papers that are semantically similar but sit in different communities on a similarity graph.</p>
+<p>For this preliminary milestone I implemented the <strong>core uncertain feature</strong> — not the full web UI — using a Python pipeline: fetch papers from arXiv, embed abstracts with Sentence-BERT, build a Louvain community graph, and benchmark retrieval against a TF-IDF baseline.</p>
+</blockquote>
+<p><strong>画面：</strong> 终端 idle，或项目文件夹结构一闪而过。</p>
+<hr />
+<h3>[0:35 – 1:25] 运行流水线</h3>
+<blockquote>
+<p>I&rsquo;ll run the full pipeline with one command.</p>
+</blockquote>
+<p><strong>画面：</strong> 输入并执行：</p>
+<pre><code class="language-powershell">cd D:\UOL_finalProject\prototype
+python run_all.py
+</code></pre>
+<blockquote>
+<p>This fetches a <strong>stratified corpus</strong> — twenty-five papers across five topics like graph neural networks, language models, and computer vision — embeds them, detects communities, and runs a pilot precision-at-five benchmark. The corpus is snapshotted so the numbers are reproducible.</p>
+</blockquote>
+<p><strong>画面：</strong> 滚动终端输出，停在这些行上：
+- <code>plausibility_ge_4_of_5_all_seeds</code>
+- <code>inference_under_10s: true</code>
+- <code>A_tfidf / B_embedding_flat / C_full_pipeline</code> 数值
+- <code>Pipeline complete.</code></p>
+<hr />
+<h3>[1:25 – 2:20] Figure 1 — SBERT 优于 TF-IDF</h3>
+<blockquote>
+<p>The first evaluation question is: does semantic embedding add value over lexical TF-IDF?</p>
+<p>Here is seed paper <strong>2307.05639</strong>. Sentence-BERT&rsquo;s top-five neighbours are shown in this chart. The <strong>red bars</strong> are papers SBERT found but TF-IDF missed — for example <strong>2402.05964</strong>, a survey on transformer compression, with cosine similarity <strong>0.429</strong>.</p>
+<p>That&rsquo;s vocabulary mismatch: the two papers use different words but similar ideas. On the pilot benchmark, System B — flat embeddings — beats TF-IDF by <strong>plus zero point zero one six</strong> in macro precision-at-five.</p>
+</blockquote>
+<p><strong>画面：</strong> 展示 <code>fig_similarity_bars.png</code> 或 PDF 里的 Figure 1；鼠标指红色柱 <code>2402.05964</code>。</p>
+<hr />
+<h3>[2:20 – 3:15] Figure 2 — 跨社区 under-connected pair</h3>
+<blockquote>
+<p>The second feature is under-connected pair detection. This Louvain graph has <strong>four communities</strong> and <strong>seventy-five edges</strong> at threshold tau equals <strong>0.323</strong>.</p>
+<p>The dashed red edge highlights a cross-community pair: a transformer-compression survey and a language-model paper — similar in embedding space but in different Louvain communities.</p>
+<p>A more interesting cross-domain example in the report is a <strong>heterogeneous GNN paper</strong> linked to a <strong>graph-database query optimisation</strong> paper — cosine <strong>0.401</strong> — which is exactly the kind of link a researcher might miss when reading only within one sub-field.</p>
+</blockquote>
+<p><strong>画面：</strong> 展示 <code>fig_community_graph.png</code> 或 PDF Figure 2；可顺带指 Table 4 第三行。</p>
+<hr />
+<h3>[3:15 – 4:00] 评估结果与诚实结论</h3>
+<blockquote>
+<p>The pilot benchmark uses twenty-five seeds and a conservative oracle: identical primary arXiv category. Macro precision-at-five is <strong>0.384</strong> for TF-IDF, <strong>0.400</strong> for embeddings, and <strong>0.392</strong> for the full pipeline with a diversity bonus.</p>
+<p>Two honest findings: first, embeddings help; second, the diversity bonus currently <strong>hurts</strong> precision compared to flat embeddings — so the weight needs tuning in the final system. Strict meta-graph isolation found <strong>zero pairs</strong> at this scale; that&rsquo;s deferred to the planned two-thousand-paper corpus.</p>
+<p>Inference is fast — <strong>under one second</strong> for twenty-five abstracts once the model is loaded.</p>
+</blockquote>
+<p><strong>画面：</strong> PDF §3.4 表格或终端里的 <code>evaluate_pilot.json</code> 摘要。</p>
+<hr />
+<h3>[4:00 – 4:15] 收尾 — 与完整系统的关系</h3>
+<blockquote>
+<p>This prototype validates the technical core. The remaining work is a FastAPI and React front-end, larger ingestion, and a fifty-seed manual benchmark. Thank you.</p>
+</blockquote>
+<p><strong>画面：</strong> 回到终端 <code>Pipeline complete.</code> 或项目 README。</p>
+<hr />
+<h2>检查清单（录完自查）</h2>
+<ul>
+<li>[ ] 时长 3:00 – 5:00</li>
+<li>[ ] 文件格式 <strong>MP4</strong></li>
+<li>[ ] 展示了<strong>可运行的代码</strong>（不是静态 PPT）</li>
+<li>[ ] 提到了 <strong>SBERT vs TF-IDF</strong> 和 <strong>Louvain / under-connected pairs</strong></li>
+<li>[ ] 至少一个<strong>实测数字</strong>（P@5 或 cosine similarity）</li>
+<li>[ ] 声音清晰，屏幕文字可读</li>
+</ul>
+<hr />
+<h2>可选备用句（若某步失败）</h2>
+<p>若 <code>run_all.py</code> 网络失败：</p>
+<blockquote>
+<p>I already ran this earlier; here are the cached results in <code>prototype/results/</code>, and I&rsquo;m re-running with <code>--use-snapshot</code> to show reproducibility.</p>
+</blockquote>
+<pre><code class="language-powershell">python similarity_demo.py --use-snapshot
+python pair_demo.py
+python evaluate_pilot.py
+</code></pre>
+</body>
+</html>

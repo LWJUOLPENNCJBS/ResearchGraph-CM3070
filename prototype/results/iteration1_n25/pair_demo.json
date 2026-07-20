@@ -1,0 +1,67 @@
+{
+  "tau": 0.323,
+  "edge_count": 75,
+  "community_count": 4,
+  "candidate_count_strict": 0,
+  "table4_top_pairs": [],
+  "table4_relaxed_pairs": [
+    {
+      "paper_a_id": "2402.05964",
+      "paper_b_id": "2105.01735",
+      "paper_a_title": "A Survey on Transformer Compression",
+      "paper_b_title": "HerBERT: Efficiently Pretrained Transformer-based Language M",
+      "s": 0.51,
+      "community_a": 2,
+      "community_b": 0,
+      "path_length": 1,
+      "score": 0.255
+    },
+    {
+      "paper_a_id": "2103.07492",
+      "paper_b_id": "2402.05964",
+      "paper_a_title": "Continual Learning for Recurrent Neural Networks: an Empiric",
+      "paper_b_title": "A Survey on Transformer Compression",
+      "s": 0.431,
+      "community_a": 0,
+      "community_b": 2,
+      "path_length": 1,
+      "score": 0.215
+    },
+    {
+      "paper_a_id": "2211.12792",
+      "paper_b_id": "2103.07492",
+      "paper_a_title": "MECCH: Metapath Context Convolution-based Heterogeneous Grap",
+      "paper_b_title": "Continual Learning for Recurrent Neural Networks: an Empiric",
+      "s": 0.421,
+      "community_a": 2,
+      "community_b": 0,
+      "path_length": 1,
+      "score": 0.211
+    },
+    {
+      "paper_a_id": "2402.05964",
+      "paper_b_id": "2503.21676",
+      "paper_a_title": "A Survey on Transformer Compression",
+      "paper_b_title": "How do language models learn facts? Dynamics, curricula and ",
+      "s": 0.413,
+      "community_a": 2,
+      "community_b": 0,
+      "path_length": 1,
+      "score": 0.207
+    },
+    {
+      "paper_a_id": "2211.12792",
+      "paper_b_id": "1609.01893",
+      "paper_a_title": "MECCH: Metapath Context Convolution-based Heterogeneous Grap",
+      "paper_b_title": "Query Optimization Techniques In Graph Databases",
+      "s": 0.401,
+      "community_a": 2,
+      "community_b": 1,
+      "path_length": 1,
+      "score": 0.2
+    }
+  ],
+  "note_strict_zero": "Strict meta-graph isolation yielded 0 pairs on this 25-paper corpus (all Louvain communities remain meta-connected at this scale); relaxed cross-community pairs (Table 4b) shown instead. Strict isolation is expected to surface only on a large, sparse corpus (2,000-paper target).",
+  "storage_estimate_mb": 0.037,
+  "embedding_backend": "sentence_transformers"
+}

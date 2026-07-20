@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-06-28T11:30:45.029306+00:00",
+  "files": [
+    "corpus_snapshot.json",
+    "similarity_demo.json",
+    "pair_demo.json",
+    "evaluate_pilot.json",
+    "fig_community_graph.png",
+    "fig_similarity_bars.png"
+  ]
+}

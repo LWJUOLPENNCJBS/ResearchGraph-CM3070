@@ -1,0 +1,14 @@
+{
+  "n_seeds": 50,
+  "rows": 1500,
+  "graph_mode": "mutual_knn",
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "k": 10,
+  "sheet": "label_sheet.csv",
+  "key": "label_key.json",
+  "instruction": "Fill label with R (relevant) or N (not). Do not edit row_id."
+}

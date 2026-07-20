@@ -1,0 +1,41 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Models / caches (large; regenerate)
+.cache/
+**/sentence-transformers/
+**/.huggingface/
+**/hf_cache/
+
+# Secrets / local credentials
+*.pem
+credentials.json
+**/secrets/
+
+# Local media drafts (keep submissions/ PDFs that are coursework artefacts)
+*.mov
+*.wav
+
+# Notebook checkpoints
+.ipynb_checkpoints/
