@@ -1,32 +1,37 @@
 # Progress Status
 
-Last updated: **2026-07-24** (Final gap analysis)
+Last updated: **2026-07-24** (Coursera Grades scrape)
 
-## Checklists / mid-term
+## Checklists / mid-term (platform)
 
 | Item | Status |
 |------|--------|
-| Topics 1–5 | ✅ 100% |
-| Topics 6–10 | ✅ Submitted |
-| Draft report | ✅ Submitted (watch staff feedback) |
-| Preliminary | ⚠️ **Verify grade on Coursera** (was `--`) |
-| **Final PDF + MP4** | PDF ✅ local; **MP4 ❌**; **Coursera submit ❌** — due **Sep 28** |
-| Exam [002] | ⏳ **Sep 15** Inspera — prep not started |
+| Topics 1–5 | ✅ mostly 100% |
+| Topic 6 | ⚠️ graded **16.66%** — recheck |
+| Topics 7–10 | ✅ submitted / graded |
+| Draft report | ✅ **Submitted**, grade `--` |
+| Preliminary | 🔴 **Locked**, grade **`--`** (12.50%) |
+| Project proposal | ⚠️ **Overdue**, grade `--` |
+| **Final report** | 🟢 **Open** on Coursera; grade `--`; due **Sep 28 21:00 HKT** |
+| Final PDF + MP4 (local) | PDF ✅; **MP4 ❌**; upload ❌ |
+| Exam [002] | 🔒 Locked; due **Sep 15 07:01 HKT** |
+
+**Platform (Jul 24, weijieli):** CW1 ≈ **5.68%**; CW2 **0%**. Source: [Coursera check](3f7acdf1-cf80-4d7c-8ae3-601db6e5e742).
 
 ## Artefact readiness
 
 | Piece | Status |
 |-------|--------|
 | Public repo | ✅ https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070 |
-| Manual n=50 macros | ✅ B=0.808 > A=0.68 (`manual_eval_macros.json`) |
-| Final PDF | ✅ `06-final-report/final/final-report.pdf` (consistency pass 24 Jul) |
-| Final MP4 | ❌ Record from `VIDEO_SCRIPT.md` |
+| Manual n=50 macros | ✅ B=0.808 > A=0.68 |
+| Final PDF | ✅ `06-final-report/final/final-report.pdf` |
+| Final MP4 | ❌ `VIDEO_SCRIPT.md` |
 | Gap analysis | `00-admin/GAP_FINAL.md` |
 
 ## Next (ordered)
 
-1. **Coursera:** open Preliminary — why Locked/`--` (12.5%); check Topic 6 16.66%  
-2. Record spoken MP4 (3–5 min) — Final assignment is **already open**  
-3. Upload Final PDF+MP4 when ready; backup under `submissions/`  
+1. **Coursera:** Preliminary Locked/`--` (12.5%); Topic 6 16.66%  
+2. Record spoken MP4 — Final is **already open**  
+3. Upload Final PDF+MP4; backup under `submissions/`  
 4. Exam prep before **15 Sep**  
-5. Do **not** start F7/F8 until 1–3 done
+5. No F7/F8 until 1–3 done
