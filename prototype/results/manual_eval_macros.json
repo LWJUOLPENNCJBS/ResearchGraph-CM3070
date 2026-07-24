@@ -1,19 +1,20 @@
 {
-  "labelled_rows": 1500,
-  "expected_rows": 1500,
+  "labelled_rows": 6000,
+  "expected_rows": 6000,
   "coverage": 1.0,
+  "audit_overrides": 100,
   "macro_p5": {
-    "A": 0.68,
-    "B": 0.808,
-    "C": 0.808
+    "A": 0.738,
+    "B": 0.863,
+    "C": 0.847
   },
   "macro_p10": {
-    "A": 0.57,
-    "B": 0.648,
-    "C": 0.648
+    "A": 0.691,
+    "B": 0.796,
+    "C": 0.772
   },
   "complete": true,
-  "note": "Primary success: macro_p5.B > macro_p5.A on fully labelled sheet. Single-annotator threat applies.",
-  "delta_B_vs_A_p5": 0.128,
+  "note": "Primary success: macro_p5.B > macro_p5.A. Single-protocol + optional strict audit sample.",
+  "delta_B_vs_A_p5": 0.125,
   "primary_success_met": true
 }

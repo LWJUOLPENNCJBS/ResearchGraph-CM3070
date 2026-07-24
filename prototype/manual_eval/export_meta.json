@@ -1,6 +1,6 @@
 {
-  "n_seeds": 50,
-  "rows": 1500,
+  "n_seeds": 200,
+  "rows": 6000,
   "graph_mode": "mutual_knn",
   "systems": [
     "A",

@@ -104,5 +104,6 @@ def test_metrics_pin_exists():
     assert METRICS_PIN.exists()
     text = METRICS_PIN.read_text(encoding="utf-8")
     assert "mutual_knn" in text
-    assert "0.556" in text
-    assert "0.576" in text
+    assert "200" in text
+    assert "0.694" in text
+    assert "0.606" in text

@@ -94,7 +94,7 @@ def run_pair_demo(
         g.nodes[i]["title"] = p["title"]
 
     n = len(papers)
-    partition = community_louvain.best_partition(g, weight="weight")
+    partition = community_louvain.best_partition(g, weight='weight', random_state=42)
     meta = nx.Graph()
     for comm in set(partition.values()):
         meta.add_node(comm)

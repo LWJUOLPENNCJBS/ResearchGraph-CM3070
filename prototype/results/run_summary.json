@@ -1,11 +1,17 @@
 {
-  "completed_at": "2026-06-28T11:30:45.029306+00:00",
+  "completed_at": "2026-07-24T06:12:16.196999+00:00",
+  "canonical_graph_mode": "mutual_knn",
+  "knn_k": 5,
   "files": [
     "corpus_snapshot.json",
     "similarity_demo.json",
     "pair_demo.json",
     "evaluate_pilot.json",
+    "iteration2_compare.json",
+    "ablation_bonus.json",
+    "latency_n2.json",
     "fig_community_graph.png",
     "fig_similarity_bars.png"
-  ]
+  ],
+  "reporting_rule": "Cite graph_mode on every macro/strict table. See METRICS_PIN.md and iteration2_compare.json."
 }

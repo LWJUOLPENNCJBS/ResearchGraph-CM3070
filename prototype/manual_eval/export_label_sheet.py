@@ -45,7 +45,7 @@ def main() -> None:
         g, _ = build_similarity_graph(sims, mode="mutual_knn", tau=None, knn_k=knn_k)
     else:
         g = build_graph(sims, tau)
-    partition = community_louvain.best_partition(g, weight="weight")
+    partition = community_louvain.best_partition(g, weight='weight', random_state=42)
 
     rng = random.Random(42)
     rows = []

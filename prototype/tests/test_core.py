@@ -101,7 +101,7 @@ def test_systems_return_k_and_exclude_seed(sim_data, pair_data):
         g, _ = build_similarity_graph(sims, mode="mutual_knn", tau=None, knn_k=knn_k)
     else:
         g = build_graph(sims, tau)
-    partition = community_louvain.best_partition(g, weight="weight")
+    partition = community_louvain.best_partition(g, weight='weight', random_state=42)
 
     seed = 0
     for ranked in (

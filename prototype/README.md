@@ -9,57 +9,37 @@ cd prototype
 pip install -r requirements.txt
 ```
 
-## Canonical pipeline (Iteration 2+ default = `mutual_knn`)
+## Canonical pipeline (live default = `mutual_knn`, n≈200)
 
 ```bash
-# Reuse frozen corpus (recommended for reproducibility)
+# Reuse frozen corpus
 python run_all.py --use-snapshot
 
-# Or fetch stratified corpus (network + HF model)
-python run_all.py --per-topic 10
+# Or fetch stratified corpus (10 topics × N)
+python run_all.py --per-topic 20
 ```
 
-Writes under `results/`:
-
-| File | Role |
-|------|------|
-| `pair_demo.json` / `evaluate_pilot.json` | **Live** artefacts (`graph_mode` = mutual_knn) |
-| `iteration2_compare.json` | Honest threshold vs knn table |
-| `ablation_bonus.json` | System-C bonus sweep **on live graph_mode** |
-| `latency_n2.json` | Warm `/similar` p95 (TestClient, cached embeddings) |
-| `iteration1_n25/` | Frozen Draft Iteration-1 numbers |
-
-**Reporting rule:** cite path + `graph_mode` + n. See [`METRICS_PIN.md`](METRICS_PIN.md).
-
-## Single commands
+## Interactive dashboard
 
 ```bash
-python similarity_demo.py --use-snapshot
-python pair_demo.py --mode mutual_knn
-python evaluate_pilot.py
-python compare_modes.py
-python ablation_bonus.py
-python measure_latency.py
-python -m pytest -q
+uvicorn api_server:app --app-dir . --port 8000
+# http://127.0.0.1:8000/dashboard  — D3 force graph
+# http://127.0.0.1:8000/graph      — JSON nodes/links
 ```
 
-## API / dashboard
-
-```bash
-uvicorn api_server:app --reload --app-dir .
-# open http://127.0.0.1:8000/dashboard
-```
-
-## Manual evaluation (Final success criterion)
+## Manual evaluation
 
 ```bash
 python manual_eval/export_label_sheet.py
-# fill label column (R/N)
-python manual_eval/score_labels.py
+python manual_eval/fill_labels.py
+python manual_eval/export_audit_sample.py
+python manual_eval/apply_strict_audit.py
+python manual_eval/score_labels.py --audit
+python manual_eval/ablation_manual.py
 ```
 
-See [`manual_eval/README.md`](manual_eval/README.md).
+See [`METRICS_PIN.md`](METRICS_PIN.md).
 
-## Out of scope (honest MVP)
+## Out of scope
 
-React/D3 UI and PostgreSQL/pgvector are **not** required for Pass; JSON snapshots + FastAPI + CLI are the delivered artefact.
+PostgreSQL/pgvector remain further work. Interactive graph is delivered via D3-in-FastAPI (not a separate React SPA).

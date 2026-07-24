@@ -1,0 +1,51 @@
+{
+  "seed_count": 200,
+  "tau": 0.244,
+  "graph_mode": "mutual_knn",
+  "knn_k": 5,
+  "edge_count": 281,
+  "macro_p5_A": 0.606,
+  "macro_p5_B": 0.694,
+  "default_bonus_in_evaluate_pilot": 0.05,
+  "best_bonus": 0.0,
+  "best_macro_p5_C": 0.699,
+  "ablation": [
+    {
+      "diversity_bonus": 0.0,
+      "macro_p5_C": 0.699,
+      "delta_C_vs_A": 0.093,
+      "delta_C_vs_B": 0.005
+    },
+    {
+      "diversity_bonus": 0.02,
+      "macro_p5_C": 0.696,
+      "delta_C_vs_A": 0.09,
+      "delta_C_vs_B": 0.002
+    },
+    {
+      "diversity_bonus": 0.05,
+      "macro_p5_C": 0.679,
+      "delta_C_vs_A": 0.073,
+      "delta_C_vs_B": -0.015
+    },
+    {
+      "diversity_bonus": 0.08,
+      "macro_p5_C": 0.655,
+      "delta_C_vs_A": 0.049,
+      "delta_C_vs_B": -0.039
+    },
+    {
+      "diversity_bonus": 0.1,
+      "macro_p5_C": 0.637,
+      "delta_C_vs_A": 0.031,
+      "delta_C_vs_B": -0.057
+    },
+    {
+      "diversity_bonus": 0.15,
+      "macro_p5_C": 0.576,
+      "delta_C_vs_A": -0.03,
+      "delta_C_vs_B": -0.118
+    }
+  ],
+  "note": "Ablation uses the same graph_mode as pair_demo.json. Do not compare best C across modes without stating mode."
+}

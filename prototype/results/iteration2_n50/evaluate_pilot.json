@@ -1,0 +1,20 @@
+{
+  "note": "Pilot benchmark on n=50 seeds from a stratified arXiv corpus (10 primary categories). Relevance oracle = identical primary arXiv category (not the cs.* prefix, which would be constantly true). Full n=50 manual benchmark scheduled for evaluation sprint.",
+  "primary_category_count": 10,
+  "corpus_source": "live_arxiv",
+  "embedding_backend": "sentence_transformers",
+  "seed_count": 50,
+  "tau": 0.32,
+  "graph_mode": "mutual_knn",
+  "diversity_bonus": 0.05,
+  "edge_count": 82,
+  "macro_p5": {
+    "A_tfidf": 0.524,
+    "B_embedding_flat": 0.564,
+    "C_full_pipeline": 0.556,
+    "delta_C_vs_A": 0.032,
+    "delta_B_vs_A": 0.04
+  },
+  "temporal_hit_rate": null,
+  "temporal_note": "Deferred until time-stratified corpus ingested."
+}

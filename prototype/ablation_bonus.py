@@ -74,7 +74,7 @@ def main() -> None:
             mode = "threshold_fallback"
     else:
         g = build_graph(sims, tau)
-    partition = community_louvain.best_partition(g, weight="weight")
+    partition = community_louvain.best_partition(g, weight='weight', random_state=42)
 
     seeds = list(range(len(papers)))
     p5_a = [precision_at_k(system_a_rank(i, matrix), papers, i) for i in seeds]

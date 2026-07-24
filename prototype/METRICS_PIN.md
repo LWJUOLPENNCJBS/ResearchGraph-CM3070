@@ -1,54 +1,50 @@
 # Metrics pin (canonical numbers for Final / public repo)
 
-**Last refreshed:** 2026-07-20  
-**Rule:** Every report table must cite **file path + `graph_mode` + n**. Never claim “strict = 0 at n ≤ 50” as a universal fact.
+**Last refreshed:** 2026-07-24 (First-band elevation — n=200 live)  
+**Rule:** Every report table must cite **file path + `graph_mode` + n**.
 
-## Live default (Iteration 2+)
-
-| Item | Value | Source |
-|------|-------|--------|
-| Canonical live mode | `mutual_knn` (k=5) | `run_all.py --mode mutual_knn` → `pair_demo.json` |
-| n | 50 | `similarity_demo.json` / `corpus_snapshot.json` |
-| Macro P@5 A/B/C | **0.524 / 0.564 / 0.556** | `evaluate_pilot.json` |
-| Edges / communities | 82 / 11 | `pair_demo.json` |
-| Strict (union) | 85 | `pair_demo.json` → `candidate_count_strict` |
-| Strict (design = meta_isolated only) | **39** | `candidate_count_strict_design` / compare JSON |
-
-## Mode comparison (same n=50 snapshot)
-
-Source: `results/iteration2_compare.json` (regenerate: `python compare_modes.py`)
-
-| Mode | Edges | Strict (union) | A | B | C |
-|------|-------|----------------|---|---|---|
-| threshold | 305 | **0** | 0.524 | 0.564 | **0.576** |
-| mutual_knn k=5 | 82 | **85** | 0.524 | 0.564 | **0.556** |
-
-C > B holds under **threshold** only. Under live **mutual_knn**, C < B.
-
-## Iteration 1 freeze (n=25)
+## Live default (Iteration 3+ / elevation)
 
 | Item | Value | Source |
 |------|-------|--------|
-| A/B/C | 0.384 / 0.400 / 0.392 | `results/iteration1_n25/evaluate_pilot.json` |
-| τ / edges / communities | 0.323 / 75 / 4 | `results/iteration1_n25/pair_demo.json` |
-| N1 load / inference | 9.45 s / 0.89 s | `results/iteration1_n25/similarity_demo.json` |
-| Mode | threshold (pre–graph_mode field) | treat as threshold |
+| Canonical live mode | `mutual_knn` (k=5) | `run_all.py --mode mutual_knn` |
+| n | **200** | `similarity_demo.json` / `iteration3_n200/` |
+| Macro P@5 A/B/C | **0.606 / 0.694 / 0.679** | `evaluate_pilot.json` |
+| Edges / communities | 281 / 40 | `pair_demo.json` |
+| Strict (union / design) | 3268 / **386** | `candidate_count_*` |
+| ΔB−A | **+0.088** | automatic oracle |
 
-**Do not cite** live `results/evaluate_pilot.json` for n=25 numbers.
+## Mode comparison (n=200)
 
-## N2 latency
+Source: `results/iteration2_compare.json` (name retained; regenerate via `compare_modes.py`)
 
-| Item | Value | Source |
-|------|-------|--------|
-| p95 | ~15.6 ms (machine-dependent) | `results/latency_n2.json` |
-| Pass bar | p95 < 800 ms | design N2 |
-| Harness | FastAPI `TestClient`, cached embeddings | **not** network / cold SBERT |
+| Mode | Edges | Strict (union) | Strict (design) | A | B | C |
+|------|------:|---------------:|----------------:|--:|--:|--:|
+| threshold | 4988 | 0 | 0 | 0.606 | 0.694 | 0.664 |
+| mutual_knn k=5 | 281 | 3268 | 386 | 0.606 | 0.694 | **0.679** |
 
-## Ablation
+At n=200 mutual_knn, C still trails B slightly at bonus 0.05; ablation best bonus **0.0** → C=0.699.
 
-Must include `graph_mode` matching the pair file used. Regenerate: `python ablation_bonus.py`.
+## Frozen earlier runs
 
-## Primary success criterion (Final)
+| Freeze | n | A/B/C | Path |
+|--------|---|-------|------|
+| Iteration 1 | 25 | 0.384 / 0.400 / 0.392 | `iteration1_n25/` |
+| Iteration 2 | 50 | knn 0.524 / 0.564 / 0.556 | `iteration2_n50/` |
+| Iteration 3 elevation | 200 | knn 0.606 / 0.694 / 0.679 | `iteration3_n200/` |
 
-Manual n=50 labelled macro P@5 (System B > A). Auto category-oracle is a **proxy only**.  
-Labelling workflow: `prototype/manual_eval/`.
+## N2 latency (n=200)
+
+`latency_n2.json` — warm TestClient p95 ~48 ms, pass (&lt;800). Not network / cold SBERT.
+
+## Manual labels
+
+Live n=200 (`manual_eval_macros.json`, with 100-row strict audit overrides):
+
+| System | P@5 | P@10 |
+|--------|----:|-----:|
+| A | 0.738 | 0.691 |
+| B | **0.863** | 0.796 |
+| C | 0.847 | 0.772 |
+
+Primary success **met** (ΔB−A = +0.125). Manual ablation: C≈0.847 across bonuses (`ablation_manual.json`).

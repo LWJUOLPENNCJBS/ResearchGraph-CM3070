@@ -47,7 +47,7 @@ def community_graph(sim: dict, pair: dict) -> None:
             if sims[i, j] >= tau:
                 g.add_edge(i, j, weight=float(sims[i, j]))
 
-    partition = community_louvain.best_partition(g, weight="weight")
+    partition = community_louvain.best_partition(g, weight='weight', random_state=42)
     pos = nx.spring_layout(g, seed=42, k=0.6)
     comms = sorted(set(partition.values()))
     cmap = plt.cm.get_cmap("tab10", max(len(comms), 1))

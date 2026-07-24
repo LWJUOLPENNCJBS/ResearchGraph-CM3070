@@ -1,0 +1,47 @@
+{
+  "seed_count_scored": 200,
+  "graph_mode": "mutual_knn",
+  "macro_p5_A": 0.738,
+  "macro_p5_B": 0.863,
+  "ablation": [
+    {
+      "diversity_bonus": 0.0,
+      "macro_p5_C": 0.847,
+      "delta_C_vs_A": 0.109,
+      "delta_C_vs_B": -0.016
+    },
+    {
+      "diversity_bonus": 0.02,
+      "macro_p5_C": 0.847,
+      "delta_C_vs_A": 0.109,
+      "delta_C_vs_B": -0.016
+    },
+    {
+      "diversity_bonus": 0.05,
+      "macro_p5_C": 0.847,
+      "delta_C_vs_A": 0.109,
+      "delta_C_vs_B": -0.016
+    },
+    {
+      "diversity_bonus": 0.08,
+      "macro_p5_C": 0.847,
+      "delta_C_vs_A": 0.109,
+      "delta_C_vs_B": -0.016
+    },
+    {
+      "diversity_bonus": 0.1,
+      "macro_p5_C": 0.847,
+      "delta_C_vs_A": 0.109,
+      "delta_C_vs_B": -0.016
+    },
+    {
+      "diversity_bonus": 0.15,
+      "macro_p5_C": 0.847,
+      "delta_C_vs_A": 0.109,
+      "delta_C_vs_B": -0.016
+    }
+  ],
+  "best_bonus": 0.0,
+  "best_macro_p5_C": 0.847,
+  "note": "Uses label_sheet ranks as oracle. Re-export+fill labels after corpus changes so ranks align with current Systems A/B/C."
+}

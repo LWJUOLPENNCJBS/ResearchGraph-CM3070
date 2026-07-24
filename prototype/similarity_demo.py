@@ -36,6 +36,11 @@ STRATA = [
     ("image classification convolutional network", "cs.CV"),
     ("database query optimization", "cs.DB"),
     ("symmetric key cryptography protocol", "cs.CR"),
+    ("reinforcement learning policy gradient", "cs.LG"),
+    ("information retrieval ranking", "cs.IR"),
+    ("program synthesis compiler", "cs.PL"),
+    ("distributed systems consensus", "cs.DC"),
+    ("human computer interaction usability", "cs.HC"),
 ]
 PER_TOPIC = 5
 

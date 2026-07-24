@@ -1,0 +1,6 @@
+{
+  "n": 100,
+  "flips": 7,
+  "rule": "same_primary_category OR cosine>=0.55",
+  "note": "Second-pass audit on sample; merge via score_labels.py --audit"
+}

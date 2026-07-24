@@ -1,0 +1,5 @@
+{
+  "n_sample": 100,
+  "seed": 7,
+  "instruction": "Review each row; if you disagree with `label`, set audit_override to R or N. Leave blank to keep the protocol label. Then run score_labels.py --audit."
+}

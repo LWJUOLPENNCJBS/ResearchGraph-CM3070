@@ -1,13 +1,13 @@
 {
-  "n_rows": 1500,
-  "n_relevant": 933,
-  "n_not": 567,
-  "relevant_rate": 0.622,
+  "n_rows": 6000,
+  "n_relevant": 4525,
+  "n_not": 1475,
+  "relevant_rate": 0.754,
   "reason_counts": {
-    "same_primary_category": 708,
-    "method_stems": 143,
-    "conservative_default": 567,
-    "high_cosine_transfer": 82
+    "conservative_default": 1475,
+    "same_primary_category": 3680,
+    "method_stems": 443,
+    "high_cosine_transfer": 402
   },
   "thresholds": {
     "high_cosine": 0.55,

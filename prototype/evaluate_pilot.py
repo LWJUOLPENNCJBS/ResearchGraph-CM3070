@@ -122,7 +122,7 @@ def run_pilot(
             mode = "threshold_fallback"
     else:
         g = build_graph(sims, tau)
-    partition = community_louvain.best_partition(g, weight="weight")
+    partition = community_louvain.best_partition(g, weight='weight', random_state=42)
 
     seeds = list(range(len(papers)))
     p5_a, p5_b, p5_c = [], [], []

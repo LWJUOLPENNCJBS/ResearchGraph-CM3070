@@ -1,0 +1,74 @@
+{
+  "paper_count": 200,
+  "threshold": {
+    "edges": 4988,
+    "strict_union": 0,
+    "strict_design": 0,
+    "strict_no_path": 0,
+    "strict_meta_isolated": 0,
+    "communities": 5,
+    "macro": {
+      "A_tfidf": 0.606,
+      "B_embedding_flat": 0.694,
+      "C_full_pipeline": 0.664,
+      "delta_C_vs_A": 0.058,
+      "delta_B_vs_A": 0.088
+    },
+    "strict": 0
+  },
+  "mutual_knn_k5": {
+    "edges": 281,
+    "strict_union": 3268,
+    "strict_design": 386,
+    "strict_no_path": 2882,
+    "strict_meta_isolated": 386,
+    "communities": 40,
+    "macro": {
+      "A_tfidf": 0.606,
+      "B_embedding_flat": 0.694,
+      "C_full_pipeline": 0.679,
+      "delta_C_vs_A": 0.073,
+      "delta_B_vs_A": 0.088
+    },
+    "top_strict": [
+      {
+        "paper_a_id": "2402.05964",
+        "paper_b_id": "2210.15016",
+        "paper_a_title": "A Survey on Transformer Compression",
+        "paper_b_title": "TPU-MLIR: A Compiler For TPU Using MLIR",
+        "s": 0.447,
+        "community_a": 11,
+        "community_b": 32,
+        "path_length": 2,
+        "score": 0.149,
+        "isolation": "meta_isolated"
+      },
+      {
+        "paper_a_id": "2105.00827",
+        "paper_b_id": "2210.15016",
+        "paper_a_title": "AMMU : A Survey of Transformer-based Biomedical Pretrained L",
+        "paper_b_title": "TPU-MLIR: A Compiler For TPU Using MLIR",
+        "s": 0.455,
+        "community_a": 11,
+        "community_b": 32,
+        "path_length": 3,
+        "score": 0.114,
+        "isolation": "meta_isolated"
+      },
+      {
+        "paper_a_id": "2606.21075",
+        "paper_b_id": "2210.15016",
+        "paper_a_title": "FiLM-Coordinated Dual-Branch Transformer for Global-Local De",
+        "paper_b_title": "TPU-MLIR: A Compiler For TPU Using MLIR",
+        "s": 0.429,
+        "community_a": 11,
+        "community_b": 32,
+        "path_length": 3,
+        "score": 0.107,
+        "isolation": "meta_isolated"
+      }
+    ],
+    "strict": 3268
+  },
+  "reporting_rule": "Always cite graph_mode. Live Iteration-2 default artefacts use mutual_knn. threshold C>B and strict_union=0 do NOT transfer to mutual_knn."
+}
