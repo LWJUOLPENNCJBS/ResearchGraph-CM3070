@@ -16,7 +16,21 @@
 | Mid-term risk | **OPEN** | Preliminary grade historically `--` |
 | Exam | **NOT STARTED** | Due **15 Sep** (before Final) |
 
-**Estimated Final-package readiness now: ~70%** (up from ~32% on 20 Jul). Blocking items for a clean Pass package: **spoken MP4**, **submit on Coursera**, **fix report internal contradictions**, **confirm Preliminary mark**.
+**Estimated Final-package readiness now: ~70%** (up from ~32% on 20 Jul). Blocking items for a clean Pass package: **spoken MP4**, **submit on Coursera** (Final is already **open**), **fix report internal contradictions** (done 24 Jul), **resolve Preliminary `--` / Locked**.
+
+### Coursera Grades (scraped 2026-07-24, account weijieli)
+
+| Item | Platform | Due |
+|------|----------|-----|
+| Preliminary | **Locked**, grade `--`, 12.50% | Jun 29 |
+| Draft | **Submitted**, grade `--` | Aug 17 |
+| Final | **Open** (not Locked), grade `--`, 81.30% | Sep 28 |
+| Exam [002] | **Locked**, Inspera | Sep 15 07:01 |
+| Topic 6 | Graded **16.66%** | — |
+| Project proposal | **Overdue**, `--` | May 18 |
+| CW1 total (shown) | ≈ **5.68%** | — |
+
+Source: [Coursera status check](3f7acdf1-cf80-4d7c-8ae3-601db6e5e742).
 
 ---
 

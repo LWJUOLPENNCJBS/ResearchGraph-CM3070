@@ -25,8 +25,8 @@ Last updated: **2026-07-24** (Final gap analysis)
 
 ## Next (ordered)
 
-1. Record spoken MP4 (3–5 min)  
-2. Confirm Preliminary grade + Draft feedback on Coursera  
-3. Upload Final PDF+MP4 when unlocked; backup under `submissions/`  
+1. **Coursera:** open Preliminary — why Locked/`--` (12.5%); check Topic 6 16.66%  
+2. Record spoken MP4 (3–5 min) — Final assignment is **already open**  
+3. Upload Final PDF+MP4 when ready; backup under `submissions/`  
 4. Exam prep before **15 Sep**  
 5. Do **not** start F7/F8 until 1–3 done
