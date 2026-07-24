@@ -31,6 +31,6 @@
 
 ## Status after actions
 
-- [ ] Topic 6 resubmitted or ticket filed
-- [ ] Preliminary staff message sent
-- [ ] Grades rechecked
+- [x] Topic 6 resubmitted → **100%** (Jul 24, 2:13 PM HKT; via [Topic 6 resubmit](c1ba6165-e45f-4d8b-baa6-81f48823f543))
+- [ ] Preliminary staff message sent (inbox: https://www.coursera.org/learn/uol-cm3070-computer-science-final-project/course-inbox)
+- [ ] Grades rechecked for Preliminary `--`

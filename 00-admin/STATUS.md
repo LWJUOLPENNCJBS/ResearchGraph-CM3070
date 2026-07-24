@@ -6,7 +6,7 @@ Last updated: **2026-07-24** (First-band elevation complete locally)
 
 | Item | Status |
 |------|--------|
-| Topic 6 | ⚠️ was **16.66%** — see `COURSERA_ADMIN_ACTIONS.md` (resubmit/staff) |
+| Topic 6 | ✅ **100%** (resubmitted Jul 24, 2:13 PM HKT) |
 | Preliminary | 🔴 Locked / `--` — staff message in admin doc |
 | Draft | Submitted, grade `--` |
 | **Final** | **Open**; local PDF ✅; **MP4 ❌**; upload ❌ — due Sep 28 |
@@ -27,6 +27,6 @@ Last updated: **2026-07-24** (First-band elevation complete locally)
 
 ## You still do
 
-1. Topic 6 resubmit + Preliminary staff chase  
+1. Preliminary staff chase (`course-inbox` — still Locked / `--`)  
 2. Record spoken MP4 from `VIDEO_SCRIPT.md`  
 3. Upload Final PDF+MP4 on Coursera; backup `submissions/`
