@@ -12,7 +12,7 @@
 |-------|--------|-------|
 | Coursera Final **upload package** | **NOT READY TO SUBMIT** | PDF exists locally; **MP4 missing**; platform unlock/submit not done |
 | Technical MVP (artefact + eval) | **MOSTLY READY** | Repo + pipeline + dual-mode metrics + labelled study |
-| Final **manuscript quality** | **NEEDS CLEAN PASS** | Ch.1/§5.4 say manual **met**; §5.5 still says “manual pending” / “strict empty at n=50” |
+| Final manuscript quality | **CLEANED (Jul 25)** | Ch.1/3/5/6 aligned to Final v2 (D3 delivered, labelled met); PDF embeds fig_dashboard |
 | Mid-term risk | **OPEN** | Preliminary grade historically `--` |
 | Exam | **NOT STARTED** | Due **15 Sep** (before Final) |
 

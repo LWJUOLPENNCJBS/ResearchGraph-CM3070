@@ -1,36 +1,37 @@
-# Coursera admin actions — First-band elevation (2026-07-24)
+# Coursera admin actions — First-band elevation (updated 2026-07-25)
 
-## Topic 6 (graded 16.66%)
+## Topic 6 (was 16.66%)
 
-**Likely cause:** only ~1/6 auto items counted (empty free-text Q5/Q6 is a common failure mode on Coursera).
-
-**Local answers:** [`03-topic-checklists/topic-06/draft/answers.md`](../03-topic-checklists/topic-06/draft/answers.md)
-
-| # | Answer to enter |
-|---|-----------------|
-| 1 | **Yes** |
-| 2 | **Yes** |
-| 3 | **Yes** |
-| 4 | **Yes** |
-| 5 | Paste Q5 paragraph from answers.md (pytest + Iter2 + n50 + FastAPI + Draft) |
-| 6 | Paste Q6 paragraph from answers.md |
-
-**URL:** https://www.coursera.org/learn/uol-cm3070-computer-science-final-project/assignment-submission/zwbQq/topic-6-checklist
-
-**Action:** If “Retry” / new attempt available → re-fill Yes×4 + both textareas → Honor Code → Submit. If locked after grade, contact tutor with screenshot of 16.66% and local worksheet.
+**Done:** Resubmitted → **100%** (Jul 24, 2:13 PM HKT).
 
 ## Preliminary (Locked, grade `--`, 12.50%)
+
+**Observed 2026-07-25:**
+- Grades: Locked, grade `--`, weight 12.50%
+- Assignment page: lock banner for May 4–Jun 29 window; sidebar shows **Results pending**
+- Interpretation: more likely **awaiting staff marking** than a missing upload — still worth confirming with staff if `--` persists
 
 **Local pack:** `04-preliminary-report/final/preliminary-report.pdf` (+ MP4 if recorded).
 
 **Staff message (copy):**
 
-> Hello, my Preliminary report (CM3070) shows as Locked with grade `--` on the Grades page. I believe I uploaded the PDF (and demo video if required). Could you please confirm whether the submission was received and when marking will appear? Account: weijieli / liweijietony@outlook.com. Thank you.
+> Hello, my Preliminary report (CM3070) shows as Locked with grade `--` on the Grades page, while the assignment item shows “Results pending” after the June 29 window. Could you please confirm whether the submission was received and when marking will appear? Account: weijieli / liweijietony@outlook.com. Thank you.
 
-**Where to send:** Coursera course discussion / UoL tutor contact for CM3070.
+**Where to send:**
+1. Course Messages: https://www.coursera.org/learn/uol-cm3070-computer-science-final-project/course-inbox
+2. Discussion Forums (if inbox has no compose): https://www.coursera.org/learn/uol-cm3070-computer-science-final-project/discussions
+3. UoL tutor / CM3070 admin contact if Coursera UI blocks compose
+
+## Final report (open)
+
+- Weight **81.30%**; due **Sep 28 21:00 HKT**; grade `--` until upload
+- Local: `06-final-report/final/final-report.pdf` + pack `submissions/2026-07-25_final-pack/`
+- Still need: student-spoken MP4 from `VIDEO_SCRIPT.md`, then upload PDF+MP4
 
 ## Status after actions
 
-- [x] Topic 6 resubmitted → **100%** (Jul 24, 2:13 PM HKT; via [Topic 6 resubmit](c1ba6165-e45f-4d8b-baa6-81f48823f543))
-- [ ] Preliminary staff message sent (inbox: https://www.coursera.org/learn/uol-cm3070-computer-science-final-project/course-inbox)
-- [ ] Grades rechecked for Preliminary `--`
+- [x] Topic 6 resubmitted → **100%**
+- [x] Preliminary staff message sent (2026-07-25) → Tutor Group 21 Forum thread: https://www.coursera.org/learn/uol-cm3070-computer-science-final-project/discussions/groups/EU4PzjpxEfGmUwr_3y5wcQ/threads/Z72X1If9EfGF7Qr_4BZgPQ
+- [ ] Grades rechecked for Preliminary `--` (await reply)
+- [ ] Final MP4 recorded
+- [ ] Final PDF+MP4 uploaded on Coursera

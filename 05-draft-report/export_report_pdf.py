@@ -87,7 +87,7 @@ def img_to_data_uri(path: Path) -> str:
     return f"data:image/png;base64,{data}"
 
 
-def resolve_images(md: str) -> str:
+def resolve_images(md: str, md_path: Path | None = None) -> str:
     def repl(match: re.Match[str]) -> str:
         alt, relpath = match.group(1), match.group(2)
         candidates = [
@@ -95,6 +95,9 @@ def resolve_images(md: str) -> str:
             FIG_DIR / Path(relpath).name,
             FIG_SRC / Path(relpath).name,
         ]
+        if md_path is not None:
+            candidates.insert(0, md_path.parent / relpath)
+            candidates.insert(1, md_path.parent / "figures" / Path(relpath).name)
         for p in candidates:
             if p.exists():
                 return f"![{alt}]({img_to_data_uri(p)})"
@@ -112,14 +115,14 @@ def italic_captions(html: str) -> str:
     )
 
 
-def build_html(md: str) -> str:
+def build_html(md: str, md_path: Path | None = None) -> str:
     try:
         import markdown
     except ImportError:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "markdown", "-q"])
         import markdown
 
-    md = resolve_images(md)
+    md = resolve_images(md, md_path=md_path)
     body = markdown.markdown(
         md,
         extensions=["tables", "fenced_code", "sane_lists", "smarty"],
@@ -213,7 +216,7 @@ def main() -> None:
     md_path, html_path, pdf_path, title = derive_paths(args)
     ensure_figures()
     md = md_path.read_text(encoding="utf-8")
-    body = build_html(md)
+    body = build_html(md, md_path=md_path)
     html = render_document(body, title)
     html_path.write_text(html, encoding="utf-8")
     write_pdf(html_path, pdf_path)
