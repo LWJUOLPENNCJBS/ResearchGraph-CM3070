@@ -1,6 +1,11 @@
 # Progress Status
 
-Last updated: **2026-07-25** (Final consistency pass + dashboard figure)
+Last updated: **2026-07-25** (First-band plan verified + residual polish)
+
+## First-band plan
+
+Plan: `~/.cursor/plans/first-band_elevation_86f1f686.plan.md`  
+Checklist: [`FIRST_BAND_PLAN_STATUS.md`](FIRST_BAND_PLAN_STATUS.md) — **all implementable phases done**; remaining = your MP4 + Coursera upload.
 
 ## Platform (Coursera)
 

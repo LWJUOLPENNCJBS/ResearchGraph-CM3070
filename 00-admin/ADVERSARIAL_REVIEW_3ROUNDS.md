@@ -86,14 +86,19 @@ This run used a **3-subagent adversarial team** in parallel (examiner / technica
 
 ---
 
-## Remediation progress (2026-07-20)
+## Remediation progress (2026-07-20 → 2026-07-25)
 
 | Finding | Status |
 |---------|--------|
 | Public repo | **Done** — https://github.com/LWJUOLPENNCJBS/ResearchGraph-CM3070 |
 | Mode cherry-pick / dual truth | **Done** — `compare_modes.py`, `METRICS_PIN.md`, `run_all` default `mutual_knn`, ablation respects mode |
 | Strict definition | **Done** — union vs design counts in `pair_demo` / compare JSON |
-| Draft wrong paths / N2 stale | **Done** — `DRAFT_ERRATA.md` + VERIFICATION + Final draft pins |
-| Manual n=50 | **Scaffold ready** — `prototype/manual_eval/label_sheet.csv` (1500 rows); human labels pending |
-| Final PDF + MP4 | **Not done** (writing + recording remain) |
-| Preliminary `--` | **Still open** (Coursera staff) |
+| Draft wrong paths / N2 stale | **Done** — `DRAFT_ERRATA.md` + VERIFICATION + Final pins |
+| Manual labels | **Done (elevated)** — n=200 protocol + 100-row audit; primary B>A met (`manual_eval_macros.json`) |
+| Final PDF | **Done locally** — `06-final-report/final/final-report.pdf` (+ pack); Coursera upload pending |
+| Interactive F7 | **Done (elevated)** — D3 `/dashboard` (Postgres/React SPA still cut) |
+| Exam prep stub | **Done** — `07-exam-002/PREP.md` |
+| Spoken MP4 | **Not done** — student records from `VIDEO_SCRIPT.md` |
+| Preliminary `--` | **Chased** — Tutor Group 21 forum 2026-07-25; grade still `--` / Results pending |
+
+**Parent re-verdict (2026-07-25):** adversarial *technical* defects are remediated; remaining blockers are **spoken MP4 + Coursera Final upload** (+ staff marking of Preliminary).

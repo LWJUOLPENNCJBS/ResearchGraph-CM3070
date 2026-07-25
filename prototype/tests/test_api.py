@@ -51,6 +51,12 @@ def test_dashboard_html(client):
     assert "text/html" in r.headers.get("content-type", "")
     assert b"d3" in r.content.lower() or b"D3" in r.content
     assert b"/graph" in r.content
+    # Metrics strip must surface pinned macros when JSON artefacts exist
+    body = r.text
+    assert "Automatic P@5" in body
+    assert "Manual P@5" in body
+    if (RESULTS / "manual_eval_macros.json").exists():
+        assert "0.738" in body or "0.863" in body
 
 
 def test_similar_seed(client):
