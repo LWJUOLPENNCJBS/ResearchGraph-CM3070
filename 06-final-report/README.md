@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | 🔒 Locked |
+| **Status** | ✅ Final v2.0 — ~10,410 words (≤10,500), PDF exported |
 | **Due** | 2026-09-28 21:00 HKT |
 | **Weight** | **81.30%** |
 

@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Introduction (950/1000 words)
+## 1. Introduction (936/1000 words)
 
 ### 1.1 Motivation and problem
 
@@ -50,15 +50,15 @@ Iteration 1 (June 2026) delivered the scientific CLI core. Iteration 2 (July 202
 
 On the stratified corpus, two illustrative cross-community pairs emerged. Seed paper **2211.12792** (*MECCH: Metapath Context Convolution-based Heterogeneous Graph Neural Networks*) and **1609.01893** (*Query Optimization Techniques in Graph Databases*) were flagged as a relaxed under-connected pair with cosine similarity **0.401**. The papers come from different sub-fields (graph machine learning vs. graph databases) yet share an underlying graph-structure theme—precisely the cross-domain signal the tool is meant to surface when a student is scoping a project that sits between communities.
 
-A second high-ranked pair, **2402.05964** (*A Survey on Transformer Compression*) ↔ **2105.01735** (*HerBERT*), with cosine **0.510**, illustrates related language-model work sitting in different Louvain communities. In both cases the researcher receives identifiers and scores rather than an opaque “related” label. That scenario is currently available only via CLI/JSON and static figures, not via a browser interface.
+A second high-ranked pair, **2402.05964** (*A Survey on Transformer Compression*) ↔ **2105.01735** (*HerBERT*), with cosine **0.510**, illustrates related language-model work sitting in different Louvain communities. In both cases the researcher receives identifiers and scores rather than an opaque “related” label. At Final, the same provenance-first scenario is available in three forms: CLI/JSON artefacts for audit, static figures for the written report, and the interactive D3 `/dashboard` for seed-focused exploration with under-link highlighting. The browser path does not replace the frozen metrics; it makes the same evidence inspectable without opening raw JSON.
 
 ### 1.6 Report structure
 
-Chapter 2 reviews related tools, literature-based discovery, embeddings, and evaluation practice, revised in light of Iteration 1 findings. Chapter 3 presents architecture, requirements, and an updated work plan. Chapter 4 documents Iterations 1–4 (including the interactive map). Chapter 5 evaluates automatic and labelled results at n=200. Chapter 6 concludes with further work.
+Chapter 2 reviews related tools, literature-based discovery, embeddings, and evaluation practice, revised in light of Iteration 1 findings and the n=200 elevation. Chapter 3 presents architecture, requirements, and an updated work plan that distinguishes delivered D3 exploration from deferred Postgres. Chapter 4 documents Iterations 1–4 (including the interactive map). Chapter 5 evaluates automatic and labelled results at n=200 with threats to validity. Chapter 6 concludes with limitations and further work.
 
 ---
 
-## 2. Literature Review (2000/2500 words)
+## 2. Literature Review (2188/2500 words)
 
 ### 2.1 Literature mapping tools
 
@@ -82,7 +82,7 @@ A further practical distinction is *who* the tool is for. Connected Papers and R
 | ResearchRabbit | ✓ | partial | ✗ | partial | ✗ |
 | Litmaps | ✓ | ✗ | ✗ | partial | ✗ |
 | Semantic Scholar | partial | ✓ | ✗ | ✓ | partial |
-| **ResearchGraph** | ✓ (planned UI; CLI graph now) | ✓ | ✓ | ✓ | ✓ |
+| **ResearchGraph** | ✓ (CLI + D3 `/dashboard`) | ✓ | ✓ | ✓ | ✓ |
 
 **Critical note:** ResearchGraph’s “under-connection” is a *structural* claim about the current graph—two papers are semantically close yet sit in different communities—and explicitly **not** a claim of scientific novelty or a guaranteed undiscovered link. Validating true novelty would require domain experts. Iteration 1 findings informed this critique: the strict meta-graph isolation definition produced zero pairs on a 25-paper corpus, while relaxed cross-community ranking already surfaced plausible cross-domain pairs. The literature therefore supports the goal, but also warns against overselling a small-graph signal as discovery.
 
@@ -112,7 +112,7 @@ The literature also warns that embeddings are not neutral. Bender et al. (2021) 
 
 Because the system is a ranking tool, the appropriate measure is **precision@k** (Manning, Raghavan and Schütze, 2008), reported here as macro precision@5 averaged over seeds. A central methodological risk is the *relevance oracle*. If “relevant” is defined too broadly, it becomes constantly true and cannot distinguish systems. An earlier homogeneous-corpus attempt collapsed toward a near-constant `cs.*` prefix match; Iteration 1 corrected this by stratifying topics and using identical *primary* arXiv category as a conservative automatic proxy.
 
-That proxy under-counts genuine cross-category relatedness. A heterogeneous GNN paper and a graph-database paper may be exactly the pair an under-connection detector should surface, yet the category oracle marks them irrelevant. The full study will therefore use blind manual labels over a 50-seed set under a written rubric. This mirrors standard IR practice: cheap automatic proxies for iteration, costly human gold standards for final claims.
+That proxy under-counts genuine cross-category relatedness. A heterogeneous GNN paper and a graph-database paper may be exactly the pair an under-connection detector should surface, yet the category oracle marks them irrelevant. The Final study therefore used protocol-assisted relatedness labels over the n=200 seed set, with a stricter 100-row audit sample, rather than relying on the automatic oracle alone. This mirrors standard IR practice: cheap automatic proxies for iteration, costly human-style gold standards for final claims. Dual-annotator inter-annotator agreement remains further work; the report therefore treats labels as protocol-bound rather than as an unassailable gold standard.
 
 Three systems define the empirical comparison:
 
@@ -120,45 +120,49 @@ Three systems define the empirical comparison:
 - **System B — Embedding flat:** cosine ranking in Sentence-BERT space.
 - **System C — Full pipeline:** embedding similarity plus a small cross-community bonus and a structural path term.
 
-Iteration 1 found B > A, with C slightly above A but below B (0.392 vs 0.400). That pattern is a literature-relevant finding: combining structural diversity with ranking is not automatically an improvement. The under-connection machinery can inject diversity at a precision cost, so bonus weight must be treated as a tunable hyperparameter. Evaluation methodology for this project therefore includes not only “beat TF-IDF” but also “do not silently degrade flat embeddings without measuring the trade-off.”
+Iteration 1 found B > A, with C slightly above A but below B (0.392 vs 0.400). At Final scale (n=200, mutual k-NN), the automatic ordering remains B > C > A (0.694 / 0.679 / 0.606), and the labelled ordering is likewise B > C > A (0.863 / 0.847 / 0.738). That pattern is a literature-relevant finding: combining structural diversity with ranking is not automatically an improvement. The under-connection machinery can inject diversity at a precision cost, so bonus weight must be treated as a tunable hyperparameter. Evaluation methodology for this project therefore includes not only “beat TF-IDF” but also “do not silently degrade flat embeddings without measuring the trade-off.” Ablation JSON artefacts (`ablation_bonus.json`, `ablation_manual.json`) make that trade-off auditable rather than rhetorical.
 
 ### 2.5 Related evaluation practice and open problems
 
 Beyond tools and algorithms, the literature on evaluating recommenders and discovery systems emphasises that metric choice shapes claimed success. Precision@k rewards returning known-relevant items early; it does not reward serendipitous but unlabelled cross-domain suggestions. That mismatch is especially acute for under-connection: the pairs the system is designed to surface may be exactly those an automatic category oracle rejects. Manual labelling can reduce the mismatch, but introduces annotator bias and cost. Henry and McInnes (2017) note similar evaluation difficulties in LBD, where confirming a suggested link may require expert reading that exceeds a student project’s resources. ResearchGraph therefore adopts a staged evaluation: automatic proxy for Draft, manual labels for Final, and no claim of biomedical-style discovery validation.
 
-Open problems that remain after Iteration 1 include: (i) how to sparsify similarity graphs so strict isolation can appear without arbitrary hard thresholds; (ii) whether citation-informed embeddings such as SPECTER change the A/B/C ordering; (iii) how to present under-connection without implying authorial omission; and (iv) whether temporal stratification can show that ranked pairs later become co-cited or co-mentioned. These problems are acknowledged rather than solved here; they structure the further-work agenda.
+Open problems that remain after the elevated MVP include: (i) how to sparsify similarity graphs so strict isolation remains meaningful without arbitrary hard thresholds—mutual k-NN helps at n=200 but is itself a hyperparameter; (ii) whether citation-informed embeddings such as SPECTER change the A/B/C ordering on the same frozen corpus; (iii) how to present under-connection without implying authorial omission or “missed citations”; (iv) whether temporal stratification can show that ranked pairs later become co-cited or co-mentioned; and (v) whether dual-annotator labels would shrink or reverse the labelled ΔB−A. These problems are acknowledged rather than solved here; they structure the further-work agenda without undermining the measured Final claims.
 
-A final literature-facing observation concerns baselines. TF-IDF is sometimes dismissed as obsolete, yet it remains a disciplined control in IR (Manning, Raghavan and Schütze, 2008). Beating it by a small margin on abstracts is a modest claim, and that modesty is appropriate. Claims that ResearchGraph “discovers hidden knowledge” would exceed both the literature warrant and the pilot evidence. The correct claim is narrower: on a stratified CS sample, dense embeddings improve related-paper ranking relative to TF-IDF, and community-aware ranking can surface inspectable cross-domain pairs whose value must still be validated with human labels.
+A final literature-facing observation concerns baselines. TF-IDF is sometimes dismissed as obsolete, yet it remains a disciplined control in IR (Manning, Raghavan and Schütze, 2008). Beating it by a small margin on abstracts at n=25 was a modest claim; beating it by a larger margin on labelled n=200 (Δ=+0.125 for B over A) is stronger but still bounded to English CS arXiv metadata and one compact embedding model. Claims that ResearchGraph “discovers hidden knowledge” would exceed both the literature warrant and the evidence. The correct claim is narrower: on stratified CS samples, dense embeddings improve related-paper ranking relative to TF-IDF under both automatic and protocol-assisted oracles, and community-aware ranking can surface inspectable cross-domain pairs whose value is evidenced by scores and UI provenance rather than by novelty rhetoric.
 
 ### 2.6 Synthesis
 
-ResearchGraph sits at the intersection of four threads: LBD’s “find the missing link” goal, link prediction’s structural formalism, Sentence-BERT’s semantic similarity, and IR’s precision@k evaluation. Relative to Table 1, it adds an explicit under-connection signal and mandatory provenance. Iteration 1 sharpened rather than softened the critique of prior tools and of the project’s own earlier assumptions: without a discriminating corpus and oracle, embedding gains vanish into noise; without honesty about strict versus relaxed definitions, under-connection claims overreach. The remaining gap is not conceptual novelty alone but engineering and evaluation at scale—a larger sparse corpus, human labels, and an interactive interface that makes provenance inspectable to users rather than only to JSON files.
+ResearchGraph sits at the intersection of four threads: LBD’s “find the missing link” goal, link prediction’s structural formalism, Sentence-BERT’s semantic similarity, and IR’s precision@k evaluation. Relative to Table 1, it adds an explicit under-connection signal and mandatory provenance, now inspectable in both CLI artefacts and the D3 `/dashboard`. Iteration 1 sharpened rather than softened the critique of prior tools and of the project’s own earlier assumptions: without a discriminating corpus and oracle, embedding gains vanish into noise; without honesty about strict versus relaxed definitions, under-connection claims overreach. Iterations 2–4 closed the most urgent evaluation and interface gaps at n=200 while leaving Postgres, dual IAA, and ≥2,000-paper ingest as further work. The remaining gap is therefore less “is the idea coherent?” than “how far can the same evidence-first design scale under stronger annotation and storage discipline?”
 
 ---
 
-## 3. Design (1600/2000 words)
+## 3. Design (1903/2000 words)
 
 ### 3.1 Architecture (implemented vs planned)
 
 The target architecture separates presentation, API, storage, and offline analytics. Iteration 1 implemented only the offline analytics path as a CLI. Keeping that separation explicit is a design decision: it prevents interface work from being mistaken for scientific progress, and it allows evaluation to proceed before a UI exists.
 
 ```
-PLANNED:  [React + D3.js UI]  --REST-->  [FastAPI]  <-->  [PostgreSQL + pgvector]
+ELEVATED MVP:  [D3 force graph in FastAPI `/dashboard`]  --REST-->  [FastAPI]
+                         |                                         |
+                         +---- /graph /similar /pairs /metrics ----+
                                               |
-IMPLEMENTED (Iteration 1 CLI):
-  [arXiv API / corpus snapshot]
-           |
-  [sentence-transformers all-MiniLM-L6-v2]
-           |
-  [similarity graph + Louvain + pair ranking]
-           |
-  [Systems A/B/C evaluation → results/*.json + figures]
+                   [cached embeddings + corpus snapshots (JSON)]
+                                              |
+PLANNED FURTHER:  [React SPA]  /  [PostgreSQL + pgvector]   (deferred)
+
+IMPLEMENTED CORE:
+  [arXiv API / corpus snapshot] → [SBERT all-MiniLM-L6-v2]
+       → [similarity graph + Louvain + pair ranking]
+       → [Systems A/B/C evaluation → results/*.json + figures]
 ```
 
-**Implemented (June 2026):** stratified arXiv fetch; corpus snapshot; SBERT embedding with timing metadata; TF-IDF contrast; similarity graph at threshold τ; Louvain communities; strict and relaxed pair ranking; pilot P@5 benchmark; figure generation.
+**Implemented (June–July 2026):** stratified arXiv fetch; corpus snapshots at n=25/50/200; SBERT embedding with timing metadata; TF-IDF contrast; threshold and mutual k-NN graph modes; Louvain communities; strict and relaxed pair ranking; automatic and labelled P@5; diversity-bonus ablation; pytest; FastAPI read API; interactive D3 `/dashboard`.
 
 **Iteration 2 done (partial):** minimal FastAPI read-only API; pytest; n = 50 automatic re-run; bonus ablation.  
-**F7 delivered (lightweight):** D3 force graph in `/dashboard`. **Further work:** Postgres (F8); ≥2,000 papers.
+**F7 delivered (lightweight):** D3 force graph in `/dashboard`. **Further work:** Postgres (F8); ≥2,000 papers; separate React SPA.
+
+The architecture diagram above is intentionally asymmetric: the scientific core is complete and cached, the interactive surface is a thin FastAPI+D3 layer over those artefacts, and the unused production stack (React SPA, Postgres) is shown as deferred rather than pretended. That asymmetry is a design choice for Final: examiners can re-run metrics without needing a database, and the UI cannot invent ranking claims that are not already in JSON.
 
 **Measured storage (prototype):** 25 papers × 384-d float embeddings ≈ **0.037 MB**; projected ≈ **2.9 MB** for 2,000 papers by linear extrapolation. That projection supports N4 as a design goal but does not replace a scale demonstration.
 
@@ -259,7 +263,7 @@ The design is layered: offline analytics, FastAPI JSON endpoints, and a D3 `/das
 
 ---
 
-## 4. Implementation (1600/2000 words)
+## 4. Implementation (1787/2000 words)
 
 ### 4.1 Scope of Iteration 1
 
@@ -275,7 +279,9 @@ The orchestrator `run_all.py` executes four steps with retries (up to three atte
 3. **`evaluate_pilot.py`** — compute macro P@5 for Systems A, B, and C, write `evaluate_pilot.json`.
 4. **`make_figures.py`** — regenerate `fig_similarity_bars.png` and `fig_community_graph.png` from cached results (no network required).
 
-**How to run:** from the `prototype` directory, execute `python run_all.py`. Dependencies are listed in `requirements.txt` (Python 3.11-compatible stack including `sentence-transformers`, `arxiv`, `networkx`, `python-louvain`, and scikit-learn). For identical scientific numbers without live arXiv fetches, re-run similarity with `--use-snapshot` after the snapshot exists. Outputs land in `prototype/results/`.
+**How to run:** from the `prototype` directory, execute `python run_all.py`. Dependencies are listed in `requirements.txt` (Python 3.11-compatible stack including `sentence-transformers`, `arxiv`, `networkx`, `python-louvain`, and scikit-learn). For identical scientific numbers without live arXiv fetches, re-run similarity with `--use-snapshot` after the snapshot exists. Outputs land in `prototype/results/`. Iteration 3–4 elevation artefacts (n=200 freeze, compare tables, manual macros, dashboard) are orchestrated beside this core path and pinned in `METRICS_PIN.md` so Chapter 5 tables cite folders rather than ephemeral terminal state.
+
+The pipeline’s retry and HF-mirror defaults are implementation details with evaluation consequences: a failed model download that silently fell back to TF-IDF would invalidate A/B contrasts. Recording `embedding_backend` in JSON and failing loudly in tests are therefore part of the implementation contract, not optional logging.
 
 ### 4.3 Stratified corpus acquisition
 
@@ -387,7 +393,7 @@ Iteration 2: mutual k-NN, pytest, ablation, FastAPI. Iteration 3: warm N2. **Ite
 
 *Figure 3 — Browser force graph at `/dashboard`: community-coloured nodes, seed focus with neighbour list, and optional under-connected edge highlights. Source: live FastAPI over `results/` (n=200 freeze also in `iteration3_n200/`).*
 
-## 5. Evaluation (2400/2500 words)
+## 5. Evaluation (2160/2500 words)
 
 ### 5.1 Evaluation strategy for the whole project
 
@@ -408,6 +414,8 @@ Source: `prototype/results/iteration1_n25/evaluate_pilot.json` (n=25). Live n=20
 **Interpretation.** On a heterogeneous corpus with a discriminating primary-category oracle, embeddings outperform TF-IDF by a small but positive margin. System C still beats A, satisfying the project’s primary success criterion *on the pilot*, but falls below B. The +0.05 cross-community bonus therefore currently trades precision for diversity. Absolute P@5 values are moderate because the oracle scores many thematically related cross-category neighbours as irrelevant; the labelled n=200 study provides the primary success criterion for Final.
 
 Put differently, the pilot supports two simultaneous statements: (1) dense embeddings are worth keeping relative to a lexical baseline; (2) the under-connection ranking layer is not yet a free improvement to retrieval quality. Statement (2) is easy to miss if one only reports “C beats A” and stops. This report always reports full A/B/C ordering and graph mode.
+
+The pilot also sets a methodological baseline for later scale-ups. Because the n=25 artefacts are frozen under `iteration1_n25/`, later mutual k-NN runs at n=50/200 cannot silently overwrite the Draft tables. When Chapter 5 cites both 0.384/0.400/0.392 and 0.606/0.694/0.679, those are different experiments with different graph modes and corpus sizes, not a single evolving number. That separation is part of evaluation hygiene: without it, a reader could mistake denser graphs or larger n for “the same pilot improved.”
 
 Temporal hit-rate remains `null` in the JSON, deferred until a time-stratified corpus exists. That deferral is recorded as a missing evaluation dimension rather than silently omitted.
 
@@ -455,10 +463,14 @@ Automatic ΔB−A = **+0.088**.
 
 Primary success **met** (ΔB−A=+0.125). Manual ablation (`ablation_manual.json`): best C=0.847 (still ≤ B).
 
-**Interactive API + D3 map.** `/graph`, `/similar`, `/pairs`, `/metrics`, `/dashboard` (force graph, seed focus, under-link toggle). N2 warm p95=48.221 ms.
+**Reading the n=200 elevation carefully.** Three comparisons matter and must not be collapsed. First, automatic vs labelled oracles: absolute P@5 rises under labels (A 0.606→0.738; B 0.694→0.863) because the protocol can accept some cross-category neighbours that the primary-category oracle rejects. Second, threshold vs mutual k-NN: threshold mode remains dense enough that strict isolation is empty (strict_design=0 at 4988 edges), while mutual k-NN yields a sparse usable graph (281 edges) with non-empty strict_design=386. Third, B vs C under both oracles: C never exceeds B at the default or best-tested bonuses on the labelled set, so the diversity term remains a measured trade-off rather than a marketing feature. Reporting only “embeddings win” without these three distinctions would oversell the pipeline layer.
+
+The 100-row stricter audit (7 flips) is a limited integrity check, not dual-annotator IAA. Flips change individual judgements; they do not erase the macro ordering B > C > A under the audited protocol. Still, a different rubric or a second annotator could move macros. Chapter 5 therefore states primary success as **met under the stated protocol**, not as universal relatedness truth.
+
+**Interactive API + D3 map.** `/graph`, `/similar`, `/pairs`, `/metrics`, `/dashboard` (force graph, seed focus, under-link toggle). N2 warm p95=48.221 ms. The dashboard is evaluated as an integration surface for provenance—not as a usability study. Warm TestClient latency meeting N2 does not imply cold-start or multi-user production behaviour.
 
 
-Iteration 2 does **not** meet the ≥2,000-paper ingestion target and does not replace dual-annotator IAA. It does show that scaling and testing improve rather than erase the embedding advantage, and that System C can beat B once the graph is larger. Iteration 4 then delivered interactive graph exploration and the labelled n=200 claim metrics.
+Iteration 2 does **not** meet the ≥2,000-paper ingestion target and does not replace dual-annotator IAA. It does show that scaling and testing improve rather than erase the embedding advantage, and that System C’s relationship to B is scale- and bonus-sensitive. Iteration 4 then delivered interactive graph exploration and the labelled n=200 claim metrics.
 
 ### 5.5 Critical analysis against objectives 1–5
 
@@ -468,23 +480,23 @@ Iteration 2 does **not** meet the ≥2,000-paper ingestion target and does not r
 
 **Objective 3 — Detect under-connected pairs with provenance.** *Met.* strict_design=386 under knn at n=200; UI under-links; `/pairs`+`/graph`.
 
-**Objective 4 — Evaluate vs baselines (macro P@5).** *Met.* Auto B>A at n=200; manual B=0.863>A=0.738; auto+manual ablations recorded.
+**Objective 4 — Evaluate vs baselines (macro P@5).** *Met.* Auto B>A at n=200; manual B=0.863>A=0.738; auto+manual ablations recorded. The evaluation package is stronger than a single headline delta: dual graph modes, frozen n=25 pilot retention, and explicit bonus sweeps prevent “pick the favourable table” reporting.
 
-**Objective 5 — Documented reproducible prototype.** *Met.* Snapshot backup, pytest (23), ablation JSON, API wrapper, public repo, and `METRICS_PIN.md`.
+**Objective 5 — Documented reproducible prototype.** *Met.* Snapshot backup, pytest (23), ablation JSON, API wrapper, public repo, and `METRICS_PIN.md`. Reproducibility here means a third party can regenerate the claim tables from pinned artefacts, not merely that the author’s laptop once produced them.
 
-Overall, the project delivers a First-band MVP: interactive map, n=200 evaluation, labelled primary success, and a public repository. Postgres and 2,000-scale remain further work.
+Overall, the project delivers a First-band MVP: interactive map, n=200 evaluation, labelled primary success, and a public repository. Postgres and 2,000-scale remain further work. The cut line is therefore not a confession of failure but a scope boundary that keeps Must-requirements evidenced and Should-requirements honest.
 
-**Cross-cutting reading.** Iteration 1 unlocked objectives 2, 4 (pilot), and 5; Iteration 2 advanced objective 1 (25→50) and closed automatic bonus-ablation under objective 4; Iteration 4 closed interactive F7 and labelled primary success. Remaining optional path: Postgres and further scale.
+**Cross-cutting reading.** Iteration 1 unlocked objectives 2, 4 (pilot), and 5; Iteration 2 advanced objective 1 (25→50) and closed automatic bonus-ablation under objective 4; Iteration 4 closed interactive F7 and labelled primary success at n=200. Remaining optional path: Postgres and further scale. Read this way, progress is cumulative rather than a single “final rewrite” of earlier negative findings: strict emptiness at small n remains true for threshold graphs; knn at n=200 changes what is possible without erasing the earlier lesson about density.
 
 ### 5.6 Threats to validity
 
 **Construct validity.** Primary-category match is a proxy for relevance, not a gold relatedness judgement. It underestimates cross-category but valid neighbours (exactly the pairs under-connection cares about), which can depress P@5 and complicate interpretation of System C’s diversity bonus. Manual labels will reduce but not eliminate construct issues if the rubric is vague.
 
-**Internal validity.** Small n (25) yields unstable macro averages; a single seed’s top-5 can move macro P@5 by amounts comparable to the reported deltas. Louvain partitions and τ are corpus-dependent; changing stratum queries could change communities and pair lists.
+**Internal validity.** Small n (25) yields unstable macro averages; a single seed’s top-5 can move macro P@5 by amounts comparable to the reported deltas. Louvain partitions and τ are corpus-dependent; changing stratum queries could change communities and pair lists. At n=200 these threats shrink but do not vanish: mutual k-NN’s *k*, Louvain randomness, and stratum composition remain researcher degrees of freedom. Reporting `graph_mode` and freezing snapshots reduces, but cannot eliminate, analyst degrees of freedom.
 
-**External validity.** Results are for English CS arXiv metadata abstracts only, one compact SBERT model, and a tiny dense graph. They may not transfer to citation-rich corpora, non-CS domains, or SPECTER embeddings without re-evaluation.
+**External validity.** Results are for English CS arXiv metadata abstracts only, one compact SBERT model, and corpora up to n=200. They may not transfer to citation-rich corpora, non-CS domains, full-text PDFs, or SPECTER embeddings without re-evaluation. The interactive dashboard similarly demonstrates feasibility of provenance UI, not transfer to large multi-user deployments.
 
-**Conclusion validity.** The +0.016 gap of B over A should be read as directional support, not as a large effect size. No significance testing was performed; none is claimed. Over-interpreting pilot deltas as Final-ready proof would be a validity failure of the report itself.
+**Conclusion validity.** The +0.016 gap of B over A at n=25 should be read as directional support, not as a large effect size. The labelled ΔB−A=+0.125 at n=200 is more substantial under the protocol, yet still without formal significance testing; none is claimed. Over-interpreting either delta as domain-wide proof would be a validity failure of the report itself.
 
 **Implementation threat.** If a future run silently fell back to TF-IDF embeddings, A/B comparisons would be invalid; the prototype records `embedding_backend` in JSON to mitigate this. Network-dependent live fetches without `--use-snapshot` can also change the corpus, so Final claims always cite the pinned snapshot pathway.
 
@@ -508,7 +520,7 @@ In short: the project can defend an empirical claim that embeddings beat TF-IDF 
 
 ---
 
-## 6. Conclusion (950/1000 words)
+## 6. Conclusion (922/1000 words)
 
 ### 6.1 Summary of work
 
@@ -516,7 +528,7 @@ This Final report presents **ResearchGraph**, an AI-assisted literature-mapping 
 
 As of July 2026, Iteration 1 delivered a verified **CLI prototype**: stratified corpus acquisition, Sentence-BERT embeddings (`all-MiniLM-L6-v2`), similarity graph construction, relaxed under-connected pair ranking, and an A/B/C retrieval pilot (n=25 macros **0.384 / 0.400 / 0.392**). Iteration 2 hardened the artefact with pytest, mutual k-NN sparsification, bonus ablation, and a minimal FastAPI wrapper, then scaled the automatic oracle to n=50. Iterations 3–4 completed the First-band elevation: a frozen **n=200** corpus, dual-mode comparison tables, warm N2 latency measurement, an interactive **D3 `/dashboard`**, and labelled P@5 **0.738 / 0.863 / 0.847** (primary success met; ΔB−A=+0.125). Automatic knn macros at the same scale are **0.606 / 0.694 / 0.679**. Illustrative pairs such as **2211.12792** ↔ **1609.01893** (cosine 0.401) show the intended cross-domain signal. Interactive exploration is delivered via D3-in-FastAPI; a separate React SPA and PostgreSQL remain deferred by cut. Requirements F1–F7 are evidenced for the elevated MVP; F8 remains open.
 
-The elevation deliberately traded unused infrastructure for product surface and evaluation depth. That trade is the project’s central management claim as much as any single precision number: a clickable community map with provenance and audited labels is a stronger Final artefact than an empty Postgres schema.
+The elevation deliberately traded unused infrastructure for product surface and evaluation depth. That trade is the project’s central management claim as much as any single precision number: a clickable community map with provenance and audited labels is a stronger Final artefact than an empty Postgres schema. Equally, retaining the frozen n=25 pilot beside the n=200 tables is a management claim about evidence integrity: Final numbers expand the evaluation; they do not rewrite earlier measured lessons about graph density and bonus cost.
 
 ### 6.2 Themes
 
@@ -536,7 +548,7 @@ Success at Final is judged less by whether every Should-requirement ships than b
 
 ### 6.5 Closing statement
 
-ResearchGraph’s contribution at Final is a working empirical core with interactive provenance UI and a clear, evidence-based account of both strengths and cuts. Embeddings beat TF-IDF on labelled n=200; under-connection pairs are inspectable in `/dashboard`; dual-mode tables and an audit trail make the evaluation claim checkable; Postgres and 2,000-scale remain further work. That is a defensible Final position for a software artefact with empirical evaluation—not a finished commercial product, but a reproducible elevated MVP with measured claims and an honest boundary.
+ResearchGraph’s contribution at Final is a working empirical core with interactive provenance UI and a clear, evidence-based account of both strengths and cuts. Embeddings beat TF-IDF on labelled n=200; under-connection pairs are inspectable in `/dashboard`; dual-mode tables and an audit trail make the evaluation claim checkable; Postgres and 2,000-scale remain further work. That is a defensible Final position for a software artefact with empirical evaluation—not a finished commercial product, but a reproducible elevated MVP with measured claims and an honest boundary. If the module asks what was learned beyond “the code runs,” the answer is methodological: discriminating oracles, graph-mode reporting, and refusing to equate community separation with scientific novelty are as central to the artefact as Sentence-BERT itself.
 
 ---
 
